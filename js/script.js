@@ -270,3 +270,13 @@ function enviarCartaoConexao(event) {
   document.getElementById('form-conexao').reset();
   fecharCartaoConexao();
 }
+// Adiciona o link da Área Restrita automaticamente no rodapé de todas as páginas
+document.addEventListener('DOMContentLoaded', () => {
+  const footer = document.querySelector('footer.footer');
+  if (footer && !footer.querySelector('a[href="area-restrita.html"]')) {
+    const p = document.createElement('p');
+    p.style.marginTop = '12px';
+    p.innerHTML = '<a href="area-restrita.html" style="color: inherit; opacity: 0.75; text-decoration: none; font-size: 0.85rem;"><i class="fa-solid fa-lock"></i> Área Restrita</a>';
+    footer.appendChild(p);
+  }
+});
