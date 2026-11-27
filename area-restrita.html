@@ -28,8 +28,9 @@
   <style>
     @media print {
       body * { visibility: hidden; }
-      #area-impressao-carta, #area-impressao-carta * { visibility: visible; }
-      #area-impressao-carta {
+      body.imprimindo-carta #area-impressao-carta,
+      body.imprimindo-carta #area-impressao-carta * { visibility: visible; }
+      body.imprimindo-carta #area-impressao-carta {
         position: absolute;
         left: 0;
         top: 0;
@@ -37,6 +38,19 @@
         background: white !important;
         color: black !important;
         padding: 20px;
+      }
+
+      body.imprimindo-ficha #area-impressao-ficha,
+      body.imprimindo-ficha #area-impressao-ficha * { visibility: visible; }
+      body.imprimindo-ficha #area-impressao-ficha {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 20px;
+        border: none !important;
       }
       .no-print { display: none !important; }
     }
@@ -656,7 +670,7 @@
       <div class="flex justify-between items-center pb-3 border-b border-slate-200 no-print">
         <h3 class="text-lg font-bold text-slate-800">Carta de Transferência Eclesiástica</h3>
         <div class="flex gap-2">
-          <button onclick="window.print()" class="bg-cbvp-700 hover:bg-cbvp-800 text-white text-sm px-4 py-1.5 rounded-lg cursor-pointer">
+          <button onclick="imprimirDocumento('imprimindo-carta')" class="bg-cbvp-700 hover:bg-cbvp-800 text-white text-sm px-4 py-1.5 rounded-lg cursor-pointer">
             Imprimir / Salvar PDF
           </button>
           <button onclick="fecharModal('modal-carta')" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
@@ -704,6 +718,26 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: FICHA CADASTRAL COMPLETA DO MEMBRO -->
+  <div id="modal-ficha" class="hidden fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-xl my-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-slate-200 no-print">
+        <h3 class="text-lg font-bold text-slate-800">Ficha Cadastral Completa do Membro</h3>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="imprimirDocumento('imprimindo-ficha')"
+            class="bg-cbvp-700 hover:bg-cbvp-800 text-white text-sm font-medium px-4 py-1.5 rounded-lg cursor-pointer">
+            Imprimir / Salvar PDF
+          </button>
+          <button type="button" onclick="fecharModal('modal-ficha')"
+            class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 cursor-pointer">&times;</button>
+        </div>
+      </div>
+
+      <div id="area-impressao-ficha" class="mt-4 p-6 border border-slate-200 rounded-xl bg-white text-slate-900 space-y-6 text-sm">
+      </div>
     </div>
   </div>
 
@@ -1153,7 +1187,11 @@
             <td class="px-4 py-3 whitespace-nowrap">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeCor}">${descStatus}</span>
             </td>
-            <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+            <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+              <button onclick="abrirFichaMembro('${m.id_membro}')"
+                class="text-xs bg-cbvp-700 hover:bg-cbvp-800 text-white px-2.5 py-1 rounded cursor-pointer font-medium">
+                Ficha
+              </button>
               ${descStatus === 'Transferido' ? `
                 <button onclick="gerarCartaTransferencia('${m.id_membro}')"
                   class="text-xs bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1 rounded cursor-pointer">
@@ -1169,6 +1207,184 @@
         `;
       }).join('');
     }
+
+    // -------------------------------------------------------------------------
+    // FICHA CADASTRAL COMPLETA DO MEMBRO (CONSULTA E IMPRESSÃO)
+    // -------------------------------------------------------------------------
+    window.abrirFichaMembro = (idMembro) => {
+      const m = estado.membros.find(item => item.id_membro === idMembro);
+      if (!m) return;
+
+      const ig = estado.dadosIgreja || {
+        nome_igreja: 'Comunidade Batista Vida Plena - CBVP',
+        cnpj: '',
+        endereco_completo: '',
+        telefone_email: ''
+      };
+
+      const st = estado.statusList.find(s => s.id_status === m.id_status);
+      const descStatus = st ? st.descricao : '—';
+
+      const mae = m.id_mae ? estado.membros.find(x => x.id_membro === m.id_mae) : null;
+      const pai = m.id_pai ? estado.membros.find(x => x.id_membro === m.id_pai) : null;
+      const conjuge = m.id_conjuge ? estado.membros.find(x => x.id_membro === m.id_conjuge) : null;
+
+      // Filhos que são membros (vinculados por id_mae ou id_pai)
+      const filhosMembros = estado.membros.filter(x => x.id_mae === m.id_membro || x.id_pai === m.id_membro);
+      // Filhos não membros (vinculados em dependentes_filhos ao próprio membro ou ao cônjuge)
+      const filhosNaoMembros = estado.dependentes.filter(d =>
+        d.id_responsavel === m.id_membro || (m.id_conjuge && d.id_responsavel === m.id_conjuge)
+      );
+
+      const atuacoesMembro = estado.atuacoes.filter(a => a.id_membro === idMembro);
+      const interessesMembro = estado.interesses.filter(i => i.id_membro === idMembro);
+      const cargosMembro = estado.historicoCargos.filter(h => h.id_membro === idMembro);
+
+      const campoHtml = (rotulo, valor) => `
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">${rotulo}</p>
+          <p class="text-sm font-medium text-slate-800 mt-0.5">${valor || '—'}</p>
+        </div>
+      `;
+
+      document.getElementById('area-impressao-ficha').innerHTML = `
+        <!-- Cabeçalho Institucional -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-cbvp-800 pb-4 gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-cbvp-700">${ig.nome_igreja}</p>
+            <h2 class="text-xl font-bold text-slate-900 mt-0.5">${m.nome_completo}</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Código Único: <strong class="font-mono text-cbvp-800">${m.id_membro}</strong> •
+              Emitido em ${new Date().toLocaleDateString('pt-BR')}
+            </p>
+          </div>
+          <div class="sm:text-right">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold ${m.id_status === 1 ? 'bg-cbvp-100 text-cbvp-800' : 'bg-amber-100 text-amber-800'}">
+              Situação: ${descStatus}
+            </span>
+          </div>
+        </div>
+
+        <!-- Seção 1: Dados Pessoais e Contato -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-cbvp-800 border-b border-slate-200 pb-1 mb-3">
+            1. Dados Pessoais e Contato
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${campoHtml('Nome Completo', m.nome_completo)}
+            ${campoHtml('Data de Nascimento', formatarData(m.data_nascimento))}
+            ${campoHtml('Estado Civil', m.estado_civil)}
+            ${campoHtml('WhatsApp / Telefone', m.telefone_whatsapp)}
+            ${campoHtml('E-mail', m.email)}
+            ${campoHtml('Profissão', m.profissao)}
+            ${campoHtml('Escolaridade', m.escolaridade)}
+            <div class="sm:col-span-2">
+              ${campoHtml('Endereço Residencial', m.endereco)}
+            </div>
+          </div>
+        </div>
+
+        <!-- Seção 2: Dados Eclesiásticos -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-cbvp-800 border-b border-slate-200 pb-1 mb-3">
+            2. Vida Eclesiástica e Histórico Cadastral
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${campoHtml('Data de Conversão', formatarData(m.data_conversao))}
+            ${campoHtml('Data de Batismo', formatarData(m.data_batismo))}
+            ${campoHtml('Forma de Batismo', m.forma_batismo)}
+            ${campoHtml('Data de Admissão na CBVP', formatarData(m.data_admissao_cbvp))}
+            ${campoHtml('Forma de Admissão', m.forma_admissao)}
+            ${campoHtml('Situação Cadastral', descStatus)}
+            ${m.data_desligamento ? campoHtml('Data Desligamento / Transf.', formatarData(m.data_desligamento)) : ''}
+            ${m.motivo_destino_desligamento ? `<div class="sm:col-span-2">${campoHtml('Motivo / Igreja de Destino', m.motivo_destino_desligamento)}</div>` : ''}
+          </div>
+        </div>
+
+        <!-- Seção 3: Núcleo Familiar -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-cbvp-800 border-b border-slate-200 pb-1 mb-3">
+            3. Núcleo Familiar (Filiação, Cônjuge e Filhos)
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-3">
+            ${campoHtml('Mãe (Membro CBVP)', mae ? `${mae.nome_completo} (${mae.id_membro})` : 'Não vinculada / Não membro')}
+            ${campoHtml('Pai (Membro CBVP)', pai ? `${pai.nome_completo} (${pai.id_membro})` : 'Não vinculado / Não membro')}
+            ${campoHtml('Cônjuge (Membro CBVP)', conjuge ? `${conjuge.nome_completo} (${conjuge.id_membro})` : 'Sem cônjuge membro')}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <p class="text-xs font-bold text-slate-700 mb-1.5">Filhos Membros (Tabela: membros)</p>
+              ${filhosMembros.length
+                ? `<ul class="space-y-1 text-xs text-slate-700">${filhosMembros.map(f => `<li>• <strong>${f.nome_completo}</strong> (${f.id_membro}) — Nasc.: ${formatarData(f.data_nascimento)}</li>`).join('')}</ul>`
+                : '<p class="text-xs text-slate-400">Nenhum filho membro vinculado.</p>'}
+            </div>
+
+            <div class="bg-emerald-50/60 p-3 rounded-lg border border-emerald-200">
+              <p class="text-xs font-bold text-emerald-900 mb-1.5">Filhos Não Membros (Tabela: dependentes_filhos)</p>
+              ${filhosNaoMembros.length
+                ? `<ul class="space-y-1 text-xs text-slate-700">${filhosNaoMembros.map(d => `<li>• <strong>${d.nome_filho}</strong> — ${d.situacao}${d.data_nascimento ? ` (Nasc.: ${formatarData(d.data_nascimento)})` : ''}</li>`).join('')}</ul>`
+                : '<p class="text-xs text-slate-400">Nenhum filho não membro cadastrado.</p>'}
+            </div>
+          </div>
+        </div>
+
+        <!-- Seção 4: Ministérios e Voluntariado -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-cbvp-800 border-b border-slate-200 pb-1 mb-3">
+            4. Ministérios (Atuações e Interesses)
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <p class="text-xs font-bold text-cbvp-800 mb-1.5">Áreas de Atuação (Histórico)</p>
+              ${atuacoesMembro.length
+                ? `<ul class="space-y-1 text-xs text-slate-700">${atuacoesMembro.map(a => {
+                    const ar = estado.areas.find(x => x.id_area === a.id_area);
+                    const fn = estado.funcoes.find(x => x.id_funcao === a.id_funcao);
+                    const periodo = a.data_fim ? `${formatarData(a.data_inicio)} a ${formatarData(a.data_fim)}` : `Desde ${formatarData(a.data_inicio)} (Ativo)`;
+                    return `<li>• <strong>${ar ? ar.nome_area : a.id_area}</strong> (${fn ? fn.nome_funcao : ''}) — ${periodo}</li>`;
+                  }).join('')}</ul>`
+                : '<p class="text-xs text-slate-400">Nenhuma atuação ministerial registrada.</p>'}
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <p class="text-xs font-bold text-sky-800 mb-1.5">Áreas de Interesse (Voluntariado)</p>
+              ${interessesMembro.length
+                ? `<ul class="space-y-1 text-xs text-slate-700">${interessesMembro.map(i => {
+                    const ar = estado.areas.find(x => x.id_area === i.id_area);
+                    const fn = estado.funcoes.find(x => x.id_funcao === i.id_funcao);
+                    return `<li>• <strong>${ar ? ar.nome_area : i.id_area}</strong> (${fn ? fn.nome_funcao : ''})</li>`;
+                  }).join('')}</ul>`
+                : '<p class="text-xs text-slate-400">Nenhum interesse registrado.</p>'}
+            </div>
+          </div>
+        </div>
+
+        <!-- Seção 5: Cargos e Mandatos -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-cbvp-800 border-b border-slate-200 pb-1 mb-3">
+            5. Cargos de Diretoria e Mandatos
+          </h4>
+          ${cargosMembro.length
+            ? `<ul class="space-y-1 text-xs text-slate-700">${cargosMembro.map(h => {
+                const c = estado.cargos.find(cg => cg.id_cargo === h.id_cargo);
+                return `<li>• <strong>${c ? c.nome_cargo : h.id_cargo}</strong> ${h.gestao ? `(Gestão ${h.gestao})` : ''} — Posse: ${formatarData(h.data_inicio)} • ${h.data_fim ? `Encerrado: ${formatarData(h.data_fim)}` : 'Mandato Vigente'} ${h.ata_nomeacao ? `• ${h.ata_nomeacao}` : ''}</li>`;
+              }).join('')}</ul>`
+            : '<p class="text-xs text-slate-400">Nenhum cargo de diretoria registrado para este membro.</p>'}
+        </div>
+      `;
+
+      abrirModal('modal-ficha');
+    };
+
+    window.imprimirDocumento = (classeModo) => {
+      document.body.classList.remove('imprimindo-carta', 'imprimindo-ficha');
+      document.body.classList.add(classeModo);
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove(classeModo);
+      }, 500);
+    };
 
     // -------------------------------------------------------------------------
     // RENDERIZAÇÃO E CRUD DA ABA DEPENDENTES (dependentes_filhos)
