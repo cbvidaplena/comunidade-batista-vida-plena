@@ -2037,6 +2037,7 @@
     };
 
     window.removerInteresse = async (idInteresse) => {
+      
       if (!confirm('Remover este interesse da fila?')) return;
       const { error } = await db.from('membro_area_interesse').delete().eq('id_interesse', idInteresse);
       if (error) {
@@ -2046,7 +2047,7 @@
       mostrarAlerta('Interesse removido com sucesso!', 'sucesso');
       await carregarTodosDados();
     };
-
+    
     // Cargos
     document.getElementById('btn-novo-mandato').addEventListener('click', () => {
       document.getElementById('form-cargo').reset();
