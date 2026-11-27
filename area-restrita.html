@@ -869,7 +869,124 @@
       await db.auth.signOut();
       location.reload();
     });
+    // -------------------------------------------------------------------------
+    // RECUPERAÇÃO E ALTERAÇÃO DE SENHA (SUPABASE AUTH)
+    // -------------------------------------------------------------------------
+    let emModoRecuperacao = false;
 
+    db.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        emModoRecuperacao = true;
+        abrirModalAlterarSenha(true);
+      }
+    });
+
+    window.abrirModalRecuperarSenha = () => {
+      const emailDigitado = document.getElementById('login-email').value.trim();
+      document.getElementById('form-recuperar-senha').reset();
+      document.getElementById('rec-feedback').classList.add('hidden');
+      if (emailDigitado) {
+        document.getElementById('rec-email').value = emailDigitado;
+      }
+      abrirModal('modal-recuperar-senha');
+    };
+
+    document.getElementById('form-recuperar-senha').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('rec-email').value.trim();
+      const feedbackEl = document.getElementById('rec-feedback');
+      const btn = document.getElementById('btn-enviar-recuperacao');
+
+      feedbackEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+
+      const redirectUrl = window.location.origin + window.location.pathname;
+      const { error } = await db.auth.resetPasswordForEmail(email, {
+        redirectTo: redirectUrl
+      });
+
+      btn.disabled = false;
+      btn.textContent = 'Enviar Link';
+
+      if (error) {
+        feedbackEl.textContent = `Não foi possível enviar o e-mail: ${error.message}`;
+        feedbackEl.className = 'text-xs rounded-lg p-3 bg-red-50 text-red-700 border border-red-200';
+        feedbackEl.classList.remove('hidden');
+        return;
+      }
+
+      feedbackEl.textContent = 'Link enviado! Verifique a caixa de entrada (ou spam) do e-mail informado e clique no link para cadastrar a nova senha.';
+      feedbackEl.className = 'text-xs rounded-lg p-3 bg-emerald-50 text-emerald-800 border border-emerald-200';
+      feedbackEl.classList.remove('hidden');
+    });
+
+    window.abrirModalAlterarSenha = (porLinkEmail = false) => {
+      document.getElementById('form-alterar-senha').reset();
+      document.getElementById('senha-feedback').classList.add('hidden');
+
+      const titulo = document.getElementById('titulo-modal-senha');
+      const desc = document.getElementById('desc-modal-senha');
+      const btnFechar = document.getElementById('btn-fechar-modal-senha');
+      const btnCancelar = document.getElementById('btn-cancelar-modal-senha');
+
+      if (porLinkEmail) {
+        titulo.textContent = 'Cadastrar Nova Senha';
+        desc.textContent = 'Link validado! Defina sua nova senha de acesso ao sistema da CBVP (mínimo 6 caracteres).';
+        btnFechar.classList.add('hidden');
+        btnCancelar.classList.add('hidden');
+      } else {
+        titulo.textContent = 'Alterar Minha Senha';
+        desc.textContent = 'Digite e confirme sua nova senha de acesso (mínimo 6 caracteres).';
+        btnFechar.classList.remove('hidden');
+        btnCancelar.classList.remove('hidden');
+      }
+
+      abrirModal('modal-alterar-senha');
+    };
+
+    document.getElementById('form-alterar-senha').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const novaSenha = document.getElementById('nova-senha').value;
+      const confirmarSenha = document.getElementById('confirmar-nova-senha').value;
+      const feedbackEl = document.getElementById('senha-feedback');
+      const btn = document.getElementById('btn-salvar-nova-senha');
+
+      feedbackEl.classList.add('hidden');
+
+      if (novaSenha !== confirmarSenha) {
+        feedbackEl.textContent = 'As senhas digitadas não coincidem.';
+        feedbackEl.className = 'text-xs rounded-lg p-3 bg-red-50 text-red-700 border border-red-200';
+        feedbackEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+
+      const { data, error } = await db.auth.updateUser({ password: novaSenha });
+
+      btn.disabled = false;
+      btn.textContent = 'Salvar Nova Senha';
+
+      if (error) {
+        feedbackEl.textContent = `Erro ao atualizar senha: ${error.message}`;
+        feedbackEl.className = 'text-xs rounded-lg p-3 bg-red-50 text-red-700 border border-red-200';
+        feedbackEl.classList.remove('hidden');
+        return;
+      }
+
+      fecharModal('modal-alterar-senha');
+
+      if (emModoRecuperacao && data.user) {
+        emModoRecuperacao = false;
+        window.history.replaceState({}, document.title, window.location.pathname);
+        await carregarSessao(data.user);
+        mostrarAlerta('Senha redefinida com sucesso! Bem-vindo(a) ao sistema.', 'sucesso');
+      } else {
+        mostrarAlerta('Sua senha foi alterada com sucesso!', 'sucesso');
+      }
+    });
     async function carregarSessao(user) {
       estado.usuario = user;
 
