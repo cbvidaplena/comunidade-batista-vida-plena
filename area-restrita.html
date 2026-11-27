@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Área Restrita — Comunidade Batista Vida Plena (CBVP)</title>
-  <!-- Tailwind CSS via CDN (sem necessidade de build, ideal para GitHub Pages) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -25,7 +24,6 @@
       }
     }
   </script>
-  <!-- Supabase JS SDK v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     @media print {
@@ -46,9 +44,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen font-sans">
 
-  <!-- ======================================================================= -->
-  <!-- TELA 1: LOGIN (ÁREA RESTRITA)                                           -->
-  <!-- ======================================================================= -->
+  <!-- TELA 1: LOGIN -->
   <div id="tela-login" class="min-h-screen flex items-center justify-center p-4">
     <div class="max-w-md w-full bg-white rounded-2xl shadow-lg border border-slate-200 p-8">
       <div class="text-center mb-6">
@@ -85,11 +81,8 @@
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- TELA 2: PAINEL ADMINISTRATIVO / GERENCIAL / LIDERANÇA                   -->
-  <!-- ======================================================================= -->
+  <!-- TELA 2: PAINEL -->
   <div id="tela-painel" class="hidden min-h-screen flex flex-col">
-    <!-- Cabeçalho Superior -->
     <header class="bg-cbvp-900 text-white shadow-md">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <div class="flex items-center gap-3">
@@ -106,7 +99,6 @@
       </div>
     </header>
 
-    <!-- Navegação por Abas -->
     <nav class="bg-white border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-6 overflow-x-auto text-sm font-medium">
         <button data-tab="tab-resumo" class="tab-btn py-3.5 border-b-2 border-cbvp-700 text-cbvp-700 whitespace-nowrap">
@@ -127,13 +119,10 @@
       </div>
     </nav>
 
-    <!-- Conteúdo Principal -->
     <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-1">
       <div id="alerta-global" class="hidden mb-4 p-3.5 rounded-lg text-sm font-medium"></div>
 
-      <!-- =================================================================== -->
-      <!-- ABA 1: RESUMO & QUÓRUM                                              -->
-      <!-- =================================================================== -->
+      <!-- ABA 1: RESUMO & QUÓRUM -->
       <section id="tab-resumo" class="tab-content space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
@@ -164,9 +153,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- ABA 2: MEMBRESIA                                                    -->
-      <!-- =================================================================== -->
+      <!-- ABA 2: MEMBRESIA -->
       <section id="tab-membros" class="tab-content hidden space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex flex-1 gap-2">
@@ -189,8 +176,8 @@
               <tr>
                 <th class="px-4 py-3">ID Único</th>
                 <th class="px-4 py-3">Nome Completo</th>
+                <th class="px-4 py-3">Atuação / Interesse</th>
                 <th class="px-4 py-3">WhatsApp</th>
-                <th class="px-4 py-3">Admissão</th>
                 <th class="px-4 py-3">Status</th>
                 <th class="px-4 py-3 text-right">Ações</th>
               </tr>
@@ -200,9 +187,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- ABA 3: MINISTÉRIOS & VOLUNTÁRIOS                                    -->
-      <!-- =================================================================== -->
+      <!-- ABA 3: MINISTÉRIOS & VOLUNTÁRIOS -->
       <section id="tab-ministerios" class="tab-content hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-2">
@@ -224,7 +209,6 @@
           </div>
         </div>
 
-        <!-- Membros Atuando -->
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
           <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
             <h3 class="font-bold text-slate-800 text-sm">Equipe Ministerial (Atuação & Histórico Temporal)</h3>
@@ -244,7 +228,6 @@
           </table>
         </div>
 
-        <!-- Fila de Interesse -->
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
           <div class="px-4 py-3 border-b border-slate-200 bg-slate-50">
             <h3 class="font-bold text-slate-800 text-sm">Voluntários Interessados (Ordem de Registro)</h3>
@@ -263,9 +246,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- ABA 4: DIRETORIA & MANDATOS BIENAIS                                 -->
-      <!-- =================================================================== -->
+      <!-- ABA 4: DIRETORIA & MANDATOS -->
       <section id="tab-cargos" class="tab-content hidden space-y-4">
         <div class="flex justify-between items-center">
           <h2 class="text-lg font-bold text-slate-800">Histórico de Cargos e Mandatos (Biênio)</h2>
@@ -292,9 +273,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- ABA 5: DADOS INSTITUCIONAIS DA IGREJA (CARTA DE TRANSFERÊNCIA)      -->
-      <!-- =================================================================== -->
+      <!-- ABA 5: DADOS DA IGREJA -->
       <section id="tab-igreja" class="tab-content hidden">
         <div class="max-w-2xl bg-white rounded-xl border border-slate-200 shadow-sm p-6">
           <h2 class="text-lg font-bold text-slate-800 mb-1">Dados Institucionais da CBVP</h2>
@@ -346,118 +325,176 @@
     </main>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- MODAL 1: CADASTRO / EDIÇÃO DE MEMBRO                                    -->
-  <!-- ======================================================================= -->
+  <!-- MODAL 1: CADASTRO / EDIÇÃO DE MEMBRO (COM ÁREA DE ATUAÇÃO E INTERESSE) -->
   <div id="modal-membro" class="hidden fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl my-8 max-h-[90vh] overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-xl my-8 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center pb-3 border-b border-slate-200">
         <h3 class="text-lg font-bold text-slate-800" id="modal-membro-titulo">Novo Membro</h3>
         <button type="button" onclick="fecharModal('modal-membro')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
       </div>
 
-      <form id="form-membro" class="space-y-4 mt-4 text-sm">
+      <form id="form-membro" class="space-y-5 mt-4 text-sm">
         <input type="hidden" id="membro-id-edit" />
+
+        <!-- Alerta de erro dentro do modal para ficar bem visível -->
+        <div id="modal-membro-erro" class="hidden text-sm text-red-700 bg-red-50 border border-red-300 rounded-lg p-3"></div>
+
         <p class="text-xs bg-amber-50 text-amber-800 border border-amber-200 p-2.5 rounded-lg">
-          <strong>LGPD (RN10):</strong> Não insira CPF, RG ou dados médicos. O código <code>VP[Ano]-[Sequencial]</code> é gerado automaticamente.
+          <strong>LGPD (RN10):</strong> Não insira CPF, RG ou dados médicos. O código <code>VP[Ano]-[Sequencial]</code> é gerado automaticamente ao salvar.
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="sm:col-span-2">
-            <label class="block font-medium text-slate-700 mb-1">Nome Completo *</label>
-            <input type="text" id="membro-nome" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        <!-- BLOCO A: DADOS PESSOAIS -->
+        <div>
+          <h4 class="font-bold text-cbvp-800 uppercase text-xs tracking-wider mb-3 border-b border-slate-200 pb-1">1. Dados Pessoais e Contato</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block font-medium text-slate-700 mb-1">Nome Completo *</label>
+              <input type="text" id="membro-nome" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Data de Nascimento *</label>
+              <input type="date" id="membro-nascimento" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Estado Civil</label>
+              <select id="membro-estado-civil" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+                <option value="">Selecione...</option>
+                <option value="Solteiro(a)">Solteiro(a)</option>
+                <option value="Casado(a)">Casado(a)</option>
+                <option value="Divorciado(a)">Divorciado(a)</option>
+                <option value="Viúvo(a)">Viúvo(a)</option>
+                <option value="União Estável">União Estável</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">WhatsApp</label>
+              <input type="text" id="membro-whatsapp" placeholder="(61) 99999-9999" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">E-mail</label>
+              <input type="email" id="membro-email" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Profissão</label>
+              <input type="text" id="membro-profissao" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Escolaridade</label>
+              <input type="text" id="membro-escolaridade" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-medium text-slate-700 mb-1">Endereço Residencial</label>
+              <input type="text" id="membro-endereco" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
           </div>
+        </div>
+
+        <!-- BLOCO B: VIDA ECLESIÁSTICA -->
+        <div>
+          <h4 class="font-bold text-cbvp-800 uppercase text-xs tracking-wider mb-3 border-b border-slate-200 pb-1">2. Dados Eclesiásticos e Situação</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Data de Conversão</label>
+              <input type="date" id="membro-conversao" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Data de Batismo</label>
+              <input type="date" id="membro-batismo" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Forma de Batismo</label>
+              <select id="membro-forma-batismo" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+                <option value="">Selecione...</option>
+                <option value="Imersão">Imersão</option>
+                <option value="Aspersão">Aspersão</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Data de Admissão na CBVP</label>
+              <input type="date" id="membro-admissao" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Forma de Admissão</label>
+              <select id="membro-forma-admissao" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+                <option value="">Selecione...</option>
+                <option value="Batismo">Batismo</option>
+                <option value="Transferência">Transferência</option>
+                <option value="Aclamação">Aclamação</option>
+                <option value="Reconciliação">Reconciliação</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Situação Cadastral *</label>
+              <select id="membro-status" required class="w-full px-3 py-2 border border-slate-300 rounded-lg"></select>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Data Desligamento/Transferência</label>
+              <input type="date" id="membro-desligamento" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-medium text-slate-700 mb-1">Motivo / Igreja de Destino (Obrigatório se não for Ativo)</label>
+              <input type="text" id="membro-motivo-desligamento" placeholder="Ex: Transferido para Primeira Igreja Batista..."
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCO C: ÁREA EM QUE ATUA E ÁREA DE INTERESSE (OPCIONAL) -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+          <h4 class="font-bold text-cbvp-800 uppercase text-xs tracking-wider border-b border-slate-200 pb-1">3. Ministérios: Área em que Atua & Área de Interesse (Opcional)</h4>
+
+          <div id="membro-vinculos-existentes" class="hidden text-xs bg-white p-3 rounded-lg border border-slate-200 space-y-1"></div>
+
+          <!-- Área em que atua -->
           <div>
-            <label class="block font-medium text-slate-700 mb-1">Data de Nascimento *</label>
-            <input type="date" id="membro-nascimento" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            <p class="text-xs font-semibold text-slate-700 mb-2">Adicionar Área em que Atua (Serviço Atual):</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <select id="membro-atuacao-area" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs">
+                  <option value="">Nenhuma área selecionada</option>
+                </select>
+              </div>
+              <div>
+                <select id="membro-atuacao-funcao" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs">
+                  <option value="">Selecione a função...</option>
+                </select>
+              </div>
+              <div>
+                <input type="date" id="membro-atuacao-inicio" title="Data de início na área"
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs" />
+              </div>
+            </div>
           </div>
+
+          <!-- Área de interesse -->
           <div>
-            <label class="block font-medium text-slate-700 mb-1">Estado Civil</label>
-            <select id="membro-estado-civil" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-              <option value="">Selecione...</option>
-              <option value="Solteiro(a)">Solteiro(a)</option>
-              <option value="Casado(a)">Casado(a)</option>
-              <option value="Divorciado(a)">Divorciado(a)</option>
-              <option value="Viúvo(a)">Viúvo(a)</option>
-              <option value="União Estável">União Estável</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">WhatsApp</label>
-            <input type="text" id="membro-whatsapp" placeholder="(61) 99999-9999" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">E-mail</label>
-            <input type="email" id="membro-email" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">Profissão</label>
-            <input type="text" id="membro-profissao" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">Escolaridade</label>
-            <input type="text" id="membro-escolaridade" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block font-medium text-slate-700 mb-1">Endereço Residencial</label>
-            <input type="text" id="membro-endereco" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">Data de Conversão</label>
-            <input type="date" id="membro-conversao" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">Data de Batismo</label>
-            <input type="date" id="membro-batismo" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">Forma de Batismo</label>
-            <select id="membro-forma-batismo" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-              <option value="">Selecione...</option>
-              <option value="Imersão">Imersão</option>
-              <option value="Aspersão">Aspersão</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">Data de Admissão na CBVP</label>
-            <input type="date" id="membro-admissao" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-          </div>
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">Forma de Admissão</label>
-            <select id="membro-forma-admissao" class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-              <option value="">Selecione...</option>
-              <option value="Batismo">Batismo</option>
-              <option value="Transferência">Transferência</option>
-              <option value="Aclamação">Aclamação</option>
-              <option value="Reconciliação">Reconciliação</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">Situação Cadastral *</label>
-            <select id="membro-status" required class="w-full px-3 py-2 border border-slate-300 rounded-lg"></select>
-          </div>
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">Data Desligamento/Transferência</label>
-            <input type="date" id="membro-desligamento" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block font-medium text-slate-700 mb-1">Motivo / Igreja de Destino (Obrigatório se Transferido)</label>
-            <input type="text" id="membro-motivo-desligamento" placeholder="Ex: Transferido para Primeira Igreja Batista..."
-              class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            <p class="text-xs font-semibold text-slate-700 mb-2">Adicionar Área de Interesse (Voluntariado):</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <select id="membro-interesse-area" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs">
+                  <option value="">Nenhum interesse selecionado</option>
+                </select>
+              </div>
+              <div>
+                <select id="membro-interesse-funcao" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs">
+                  <option value="">Selecione a função desejada...</option>
+                </select>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="flex justify-end gap-2 pt-4 border-t border-slate-200">
           <button type="button" onclick="fecharModal('modal-membro')" class="px-4 py-2 border border-slate-300 rounded-lg">Cancelar</button>
-          <button type="submit" class="bg-cbvp-700 hover:bg-cbvp-800 text-white font-semibold px-5 py-2 rounded-lg cursor-pointer">Salvar Membro</button>
+          <button type="submit" id="btn-salvar-membro" class="bg-cbvp-700 hover:bg-cbvp-800 text-white font-semibold px-5 py-2 rounded-lg cursor-pointer">
+            Salvar Membro
+          </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- MODAL 2: ALOCAR EM MINISTÉRIO / INTERESSE                               -->
-  <!-- ======================================================================= -->
+  <!-- MODAL 2: ALOCAR EM MINISTÉRIO / INTERESSE -->
   <div id="modal-ministerio" class="hidden fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
       <div class="flex justify-between items-center pb-3 border-b border-slate-200">
@@ -490,9 +527,7 @@
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- MODAL 3: NOMEAR CARGO (BIÊNIO)                                          -->
-  <!-- ======================================================================= -->
+  <!-- MODAL 3: NOMEAR CARGO -->
   <div id="modal-cargo" class="hidden fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
       <div class="flex justify-between items-center pb-3 border-b border-slate-200">
@@ -530,9 +565,7 @@
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- MODAL 4: CARTA DE TRANSFERÊNCIA (RN11)                                  -->
-  <!-- ======================================================================= -->
+  <!-- MODAL 4: CARTA DE TRANSFERÊNCIA -->
   <div id="modal-carta" class="hidden fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-xl my-8">
       <div class="flex justify-between items-center pb-3 border-b border-slate-200 no-print">
@@ -546,24 +579,16 @@
       </div>
 
       <div id="area-impressao-carta" class="p-8 mt-4 border border-slate-200 rounded-lg bg-white text-slate-900 leading-relaxed">
-        <!-- Preenchido dinamicamente via JavaScript -->
       </div>
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- LÓGICA JAVASCRIPT & CONEXÃO COM SUPABASE                                -->
-  <!-- ======================================================================= -->
   <script>
-    // =========================================================================
-    // CONFIGURAÇÃO DO SUPABASE — SUBSTITUA PELAS CHAVES DO SEU PROJETO
-    // =========================================================================
     const SUPABASE_URL = 'https://raywthdcwlukneipgxgm.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_89TRz6AsrKKldgqcDQa8hg_UsqLzDP1';
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // Estado global em memória
     let estado = {
       usuario: null,
       perfil: null,
@@ -578,9 +603,6 @@
       dadosIgreja: null
     };
 
-    // -------------------------------------------------------------------------
-    // INICIALIZAÇÃO E AUTENTICAÇÃO
-    // -------------------------------------------------------------------------
     document.addEventListener('DOMContentLoaded', async () => {
       configurarAbas();
       configurarEventos();
@@ -624,7 +646,6 @@
     async function carregarSessao(user) {
       estado.usuario = user;
 
-      // Busca perfil vinculado na tabela usuarios_sistema
       const { data: perfilData, error } = await db
         .from('usuarios_sistema')
         .select('*')
@@ -642,7 +663,6 @@
 
       estado.perfil = perfilData;
 
-      // Alterna telas
       document.getElementById('tela-login').classList.add('hidden');
       document.getElementById('tela-painel').classList.remove('hidden');
 
@@ -674,9 +694,6 @@
       }
     }
 
-    // -------------------------------------------------------------------------
-    // CARREGAMENTO DOS DADOS DO SUPABASE
-    // -------------------------------------------------------------------------
     async function carregarTodosDados() {
       const [
         resStatus,
@@ -729,14 +746,22 @@
         modalStatus.innerHTML += `<option value="${s.id_status}">${s.descricao}</option>`;
       });
 
-      // Áreas
+      // Áreas (filtro, modal ministério e modal membro)
       const filtroArea = document.getElementById('filtro-area-ministerio');
       const minArea = document.getElementById('min-area');
+      const memAtArea = document.getElementById('membro-atuacao-area');
+      const memIntArea = document.getElementById('membro-interesse-area');
+
       filtroArea.innerHTML = '<option value="">Todas as áreas permitidas</option>';
       minArea.innerHTML = '<option value="">Selecione a área...</option>';
+      memAtArea.innerHTML = '<option value="">Nenhuma área de atuação...</option>';
+      memIntArea.innerHTML = '<option value="">Nenhuma área de interesse...</option>';
+
       estado.areas.forEach(a => {
         filtroArea.innerHTML += `<option value="${a.id_area}">${a.nome_area}</option>`;
         minArea.innerHTML += `<option value="${a.id_area}">${a.nome_area}</option>`;
+        memAtArea.innerHTML += `<option value="${a.id_area}">${a.nome_area}</option>`;
+        memIntArea.innerHTML += `<option value="${a.id_area}">${a.nome_area}</option>`;
       });
 
       // Membros nos modais
@@ -751,9 +776,6 @@
         estado.cargos.map(c => `<option value="${c.id_cargo}">${c.nome_cargo}</option>`).join('');
     }
 
-    // -------------------------------------------------------------------------
-    // RENDERIZAÇÃO: RESUMO & QUÓRUM
-    // -------------------------------------------------------------------------
     function renderizarResumo() {
       const ativos = estado.membros.filter(m => m.id_status === 1).length;
       const atuacoesAtivas = estado.atuacoes.filter(a => !a.data_fim).length;
@@ -775,9 +797,6 @@
       }).join('');
     }
 
-    // -------------------------------------------------------------------------
-    // RENDERIZAÇÃO: MEMBRESIA
-    // -------------------------------------------------------------------------
     function renderizarMembros() {
       const termo = document.getElementById('busca-membro').value.toLowerCase();
       const statusId = document.getElementById('filtro-status-membro').value;
@@ -802,12 +821,32 @@
           ? 'bg-cbvp-100 text-cbvp-800'
           : (descStatus === 'Transferido' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700');
 
+        // Resumo de atuação e interesse do membro
+        const ats = estado.atuacoes
+          .filter(a => a.id_membro === m.id_membro && !a.data_fim)
+          .map(a => {
+            const ar = estado.areas.find(x => x.id_area === a.id_area);
+            return ar ? ar.nome_area : '';
+          }).filter(Boolean);
+
+        const ints = estado.interesses
+          .filter(i => i.id_membro === m.id_membro)
+          .map(i => {
+            const ar = estado.areas.find(x => x.id_area === i.id_area);
+            return ar ? ar.nome_area : '';
+          }).filter(Boolean);
+
+        let resumoMin = '';
+        if (ats.length) resumoMin += `<div class="text-xs text-cbvp-800 font-medium">Atua: ${ats.join(', ')}</div>`;
+        if (ints.length) resumoMin += `<div class="text-xs text-sky-700">Interesse: ${ints.join(', ')}</div>`;
+        if (!resumoMin) resumoMin = '<span class="text-xs text-slate-400">—</span>';
+
         return `
           <tr class="hover:bg-slate-50">
             <td class="px-4 py-3 font-mono font-semibold text-cbvp-800">${m.id_membro}</td>
             <td class="px-4 py-3 font-medium text-slate-900">${m.nome_completo}</td>
+            <td class="px-4 py-3">${resumoMin}</td>
             <td class="px-4 py-3 text-slate-600">${m.telefone_whatsapp || '—'}</td>
-            <td class="px-4 py-3 text-slate-600">${formatarData(m.data_admissao_cbvp)}</td>
             <td class="px-4 py-3">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeCor}">${descStatus}</span>
             </td>
@@ -828,14 +867,10 @@
       }).join('');
     }
 
-    // -------------------------------------------------------------------------
-    // RENDERIZAÇÃO: MINISTÉRIOS & VOLUNTÁRIOS
-    // -------------------------------------------------------------------------
     function renderizarMinisterios() {
       const areaFiltro = document.getElementById('filtro-area-ministerio').value;
       const ehSecretaria = estado.perfil.perfil === 'secretaria';
 
-      // 1. Atuações
       const atuacoesFiltradas = estado.atuacoes.filter(a => !areaFiltro || String(a.id_area) === areaFiltro);
       const tbodyAt = document.getElementById('tabela-atuacao-body');
 
@@ -866,7 +901,6 @@
         `;
       }).join('') : '<tr><td colspan="6" class="px-4 py-5 text-center text-slate-400">Nenhum vínculo ministerial registrado.</td></tr>';
 
-      // 2. Interesses
       const intFiltrados = estado.interesses.filter(i => !areaFiltro || String(i.id_area) === areaFiltro);
       const tbodyInt = document.getElementById('tabela-interesse-body');
 
@@ -886,9 +920,6 @@
       }).join('') : '<tr><td colspan="4" class="px-4 py-5 text-center text-slate-400">Nenhum interesse registrado.</td></tr>';
     }
 
-    // -------------------------------------------------------------------------
-    // RENDERIZAÇÃO: DIRETORIA & CARGOS
-    // -------------------------------------------------------------------------
     function renderizarCargos() {
       const ehSecretaria = estado.perfil.perfil === 'secretaria';
       const tbody = document.getElementById('tabela-cargos-body');
@@ -922,20 +953,42 @@
     }
 
     // -------------------------------------------------------------------------
-    // AÇÕES DE ESCRITA (APENAS SECRETARIA — PROTEGIDO PELO RLS NO BANCO)
+    // CADASTRO / EDIÇÃO DE MEMBRO
     // -------------------------------------------------------------------------
     document.getElementById('btn-novo-membro').addEventListener('click', () => {
       document.getElementById('form-membro').reset();
+      document.getElementById('modal-membro-erro').classList.add('hidden');
       document.getElementById('membro-id-edit').value = '';
       document.getElementById('modal-membro-titulo').textContent = 'Cadastrar Novo Membro';
       document.getElementById('membro-status').value = '1';
+      document.getElementById('membro-atuacao-inicio').value = new Date().toISOString().split('T')[0];
+      document.getElementById('membro-atuacao-funcao').innerHTML = '<option value="">Selecione a função...</option>';
+      document.getElementById('membro-interesse-funcao').innerHTML = '<option value="">Selecione a função desejada...</option>';
+      document.getElementById('membro-vinculos-existentes').classList.add('hidden');
       abrirModal('modal-membro');
+    });
+
+    // Atualiza funções dentro do modal de Membro ao escolher Área de Atuação
+    document.getElementById('membro-atuacao-area').addEventListener('change', (e) => {
+      const areaId = parseInt(e.target.value, 10);
+      const funcoesFiltradas = estado.funcoes.filter(f => f.id_area === areaId);
+      document.getElementById('membro-atuacao-funcao').innerHTML = '<option value="">Selecione a função...</option>' +
+        funcoesFiltradas.map(f => `<option value="${f.id_funcao}">${f.nome_funcao}</option>`).join('');
+    });
+
+    // Atualiza funções dentro do modal de Membro ao escolher Área de Interesse
+    document.getElementById('membro-interesse-area').addEventListener('change', (e) => {
+      const areaId = parseInt(e.target.value, 10);
+      const funcoesFiltradas = estado.funcoes.filter(f => f.id_area === areaId);
+      document.getElementById('membro-interesse-funcao').innerHTML = '<option value="">Selecione a função desejada...</option>' +
+        funcoesFiltradas.map(f => `<option value="${f.id_funcao}">${f.nome_funcao}</option>`).join('');
     });
 
     window.editarMembro = (idMembro) => {
       const m = estado.membros.find(item => item.id_membro === idMembro);
       if (!m) return;
 
+      document.getElementById('modal-membro-erro').classList.add('hidden');
       document.getElementById('membro-id-edit').value = m.id_membro;
       document.getElementById('modal-membro-titulo').textContent = `Editar Membro (${m.id_membro})`;
       document.getElementById('membro-nome').value = m.nome_completo || '';
@@ -955,11 +1008,45 @@
       document.getElementById('membro-desligamento').value = m.data_desligamento || '';
       document.getElementById('membro-motivo-desligamento').value = m.motivo_destino_desligamento || '';
 
+      // Reset dos seletores de adição rápida
+      document.getElementById('membro-atuacao-area').value = '';
+      document.getElementById('membro-atuacao-funcao').innerHTML = '<option value="">Selecione a função...</option>';
+      document.getElementById('membro-atuacao-inicio').value = new Date().toISOString().split('T')[0];
+      document.getElementById('membro-interesse-area').value = '';
+      document.getElementById('membro-interesse-funcao').innerHTML = '<option value="">Selecione a função desejada...</option>';
+
+      // Mostra vínculos já existentes
+      const boxVinc = document.getElementById('membro-vinculos-existentes');
+      const ats = estado.atuacoes.filter(a => a.id_membro === idMembro && !a.data_fim);
+      const ints = estado.interesses.filter(i => i.id_membro === idMembro);
+
+      if (ats.length || ints.length) {
+        let htmlVinc = '<p class="font-semibold text-slate-700">Vínculos já cadastrados para este membro:</p>';
+        ats.forEach(a => {
+          const ar = estado.areas.find(x => x.id_area === a.id_area);
+          const fn = estado.funcoes.find(x => x.id_funcao === a.id_funcao);
+          htmlVinc += `<p class="text-cbvp-800">• Atua em: <strong>${ar ? ar.nome_area : ''}</strong> (${fn ? fn.nome_funcao : ''})</p>`;
+        });
+        ints.forEach(i => {
+          const ar = estado.areas.find(x => x.id_area === i.id_area);
+          const fn = estado.funcoes.find(x => x.id_funcao === i.id_funcao);
+          htmlVinc += `<p class="text-sky-700">• Interesse em: <strong>${ar ? ar.nome_area : ''}</strong> (${fn ? fn.nome_funcao : ''})</p>`;
+        });
+        boxVinc.innerHTML = htmlVinc;
+        boxVinc.classList.remove('hidden');
+      } else {
+        boxVinc.classList.add('hidden');
+      }
+
       abrirModal('modal-membro');
     };
 
     document.getElementById('form-membro').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const erroModal = document.getElementById('modal-membro-erro');
+      const btnSalvar = document.getElementById('btn-salvar-membro');
+      erroModal.classList.add('hidden');
+
       const idEdit = document.getElementById('membro-id-edit').value;
       const statusId = parseInt(document.getElementById('membro-status').value, 10);
       const statusObj = estado.statusList.find(s => s.id_status === statusId);
@@ -968,7 +1055,26 @@
 
       // Validação RN08 / RN11
       if (statusObj && statusObj.descricao !== 'Ativo' && (!dataDeslig || !motivoDeslig)) {
-        alert('Para status Transferido, Inativo ou Falecido, informe a data e o motivo/igreja de destino (RN08/RN11).');
+        erroModal.textContent = 'Para status Transferido, Inativo ou Falecido, informe a data e o motivo/igreja de destino (RN08/RN11).';
+        erroModal.classList.remove('hidden');
+        return;
+      }
+
+      // Validação dos campos opcionais de ministério dentro do formulário
+      const atArea = document.getElementById('membro-atuacao-area').value;
+      const atFuncao = document.getElementById('membro-atuacao-funcao').value;
+      const atInicio = document.getElementById('membro-atuacao-inicio').value;
+      if (atArea && (!atFuncao || !atInicio)) {
+        erroModal.textContent = 'Se selecionou uma Área em que Atua, escolha também a Função e a Data de Início.';
+        erroModal.classList.remove('hidden');
+        return;
+      }
+
+      const intArea = document.getElementById('membro-interesse-area').value;
+      const intFuncao = document.getElementById('membro-interesse-funcao').value;
+      if (intArea && !intFuncao) {
+        erroModal.textContent = 'Se selecionou uma Área de Interesse, escolha também a Função desejada.';
+        erroModal.classList.remove('hidden');
         return;
       }
 
@@ -991,25 +1097,84 @@
         motivo_destino_desligamento: motivoDeslig
       };
 
-      let res;
-      if (idEdit) {
-        res = await db.from('membros').update(payload).eq('id_membro', idEdit).select();
-      } else {
-        res = await db.from('membros').insert([payload]).select();
-      }
+      btnSalvar.disabled = true;
+      btnSalvar.textContent = 'Salvando...';
 
-      if (res.error) {
-        mostrarAlerta(`Erro ao salvar membro: ${res.error.message}`, 'erro');
-        return;
-      }
+      try {
+        let res;
+        if (idEdit) {
+          res = await db.from('membros').update(payload).eq('id_membro', idEdit).select();
+        } else {
+          res = await db.from('membros').insert([payload]).select();
+        }
 
-      fecharModal('modal-membro');
-      const novoId = res.data && res.data[0] ? res.data[0].id_membro : idEdit;
-      mostrarAlerta(`Membro ${novoId} salvo com sucesso!`, 'sucesso');
-      await carregarTodosDados();
+        if (res.error) {
+          erroModal.textContent = `Erro ao salvar no banco: ${res.error.message} (Código: ${res.error.code || 'RLS/SQL'})`;
+          erroModal.classList.remove('hidden');
+          btnSalvar.disabled = false;
+          btnSalvar.textContent = 'Salvar Membro';
+          return;
+        }
+
+        if (!res.data || res.data.length === 0) {
+          erroModal.textContent = 'O banco não retornou o registro salvo. Verifique se seu usuário está com perfil "secretaria" na tabela usuarios_sistema.';
+          erroModal.classList.remove('hidden');
+          btnSalvar.disabled = false;
+          btnSalvar.textContent = 'Salvar Membro';
+          return;
+        }
+
+        const membroSalvoId = res.data[0].id_membro;
+
+        // Salva Área de Atuação se preenchida
+        if (atArea && atFuncao && atInicio) {
+          const resAt = await db.from('membro_area_atuacao').insert([{
+            id_membro: membroSalvoId,
+            id_area: parseInt(atArea, 10),
+            id_funcao: parseInt(atFuncao, 10),
+            data_inicio: atInicio
+          }]);
+          if (resAt.error) {
+            erroModal.textContent = `Membro ${membroSalvoId} salvo, mas houve erro ao vincular atuação: ${resAt.error.message}`;
+            erroModal.classList.remove('hidden');
+            btnSalvar.disabled = false;
+            btnSalvar.textContent = 'Salvar Membro';
+            await carregarTodosDados();
+            return;
+          }
+        }
+
+        // Salva Área de Interesse se preenchida
+        if (intArea && intFuncao) {
+          const resInt = await db.from('membro_area_interesse').insert([{
+            id_membro: membroSalvoId,
+            id_area: parseInt(intArea, 10),
+            id_funcao: parseInt(intFuncao, 10)
+          }]);
+          if (resInt.error) {
+            erroModal.textContent = `Membro ${membroSalvoId} salvo, mas houve erro ao registrar interesse: ${resInt.error.message}`;
+            erroModal.classList.remove('hidden');
+            btnSalvar.disabled = false;
+            btnSalvar.textContent = 'Salvar Membro';
+            await carregarTodosDados();
+            return;
+          }
+        }
+
+        btnSalvar.disabled = false;
+        btnSalvar.textContent = 'Salvar Membro';
+        fecharModal('modal-membro');
+        mostrarAlerta(`Membro ${membroSalvoId} salvo com sucesso!`, 'sucesso');
+        await carregarTodosDados();
+      } catch (err) {
+        erroModal.textContent = `Falha inesperada: ${err.message}`;
+        erroModal.classList.remove('hidden');
+        btnSalvar.disabled = false;
+        btnSalvar.textContent = 'Salvar Membro';
+      }
     });
 
-    // Ministérios: Alocação e Interesse
+    // Ministérios: Alocação e Interesse (Aba 3)
     document.getElementById('btn-nova-atuacao').addEventListener('click', () => {
       document.getElementById('form-ministerio').reset();
       document.getElementById('min-tipo').value = 'atuacao';
@@ -1150,9 +1315,7 @@
       await carregarTodosDados();
     });
 
-    // -------------------------------------------------------------------------
-    // EMISSÃO DA CARTA DE TRANSFERÊNCIA (RN11)
-    // -------------------------------------------------------------------------
+    // Carta de Transferência
     window.gerarCartaTransferencia = (idMembro) => {
       const m = estado.membros.find(item => item.id_membro === idMembro);
       if (!m) return;
@@ -1165,7 +1328,6 @@
         pastor_responsavel: 'Pastor Presidente'
       };
 
-      // Tempo de congregação em anos
       let tempoTexto = 'Período não informado';
       if (m.data_admissao_cbvp) {
         const inicio = new Date(m.data_admissao_cbvp);
@@ -1174,7 +1336,6 @@
         tempoTexto = `${anos} ano(s) (de ${formatarData(m.data_admissao_cbvp)} a ${formatarData(m.data_desligamento)})`;
       }
 
-      // Histórico de cargos
       const cargosMembro = estado.historicoCargos
         .filter(h => h.id_membro === idMembro)
         .map(h => {
@@ -1182,7 +1343,6 @@
           return `<li>${c ? c.nome_cargo : 'Cargo'} — ${formatarData(h.data_inicio)} a ${h.data_fim ? formatarData(h.data_fim) : 'Atual'}</li>`;
         }).join('');
 
-      // Histórico ministerial
       const minMembro = estado.atuacoes
         .filter(a => a.id_membro === idMembro)
         .map(a => {
@@ -1228,9 +1388,6 @@
       abrirModal('modal-carta');
     };
 
-    // -------------------------------------------------------------------------
-    // UTILITÁRIOS DE INTERFACE
-    // -------------------------------------------------------------------------
     function configurarAbas() {
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1263,7 +1420,7 @@
         ? 'mb-4 p-3.5 rounded-lg text-sm font-medium bg-cbvp-100 text-cbvp-900 border border-cbvp-300'
         : 'mb-4 p-3.5 rounded-lg text-sm font-medium bg-red-100 text-red-900 border border-red-300';
       el.classList.remove('hidden');
-      setTimeout(() => el.classList.add('hidden'), 5000);
+      setTimeout(() => el.classList.add('hidden'), 6000);
     }
 
     function formatarData(iso) {
