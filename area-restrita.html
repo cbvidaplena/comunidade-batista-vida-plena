@@ -75,8 +75,14 @@
           <input type="email" id="login-email" required placeholder="secretaria@cbvp.org.br"
             class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cbvp-600 focus:border-cbvp-600 outline-none" />
         </div>
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Senha</label>
+     <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-sm font-medium text-slate-700">Senha</label>
+            <button type="button" onclick="abrirModalRecuperarSenha()"
+              class="text-xs font-medium text-cbvp-700 hover:text-cbvp-900 hover:underline cursor-pointer">
+              Esqueci minha senha
+            </button>
+          </div>
           <input type="password" id="login-senha" required placeholder="••••••••"
             class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cbvp-600 focus:border-cbvp-600 outline-none" />
         </div>
@@ -105,12 +111,16 @@
             <h1 class="font-semibold text-base leading-tight">Sistema de Membresia e Histórico Eclesiástico</h1>
             <p class="text-xs text-cbvp-200" id="info-usuario-header">Carregando perfil...</p>
           </div>
+      <div class="flex items-center gap-2">
+          <button type="button" onclick="abrirModalAlterarSenha(false)"
+            class="bg-cbvp-800 hover:bg-cbvp-700 text-sm px-3.5 py-1.5 rounded-lg border border-cbvp-700 transition cursor-pointer">
+            Alterar Senha
+          </button>
+          <button id="btn-sair"
+            class="bg-cbvp-800 hover:bg-cbvp-700 text-sm px-3.5 py-1.5 rounded-lg border border-cbvp-700 transition cursor-pointer">
+            Sair
+          </button>
         </div>
-        <button id="btn-sair"
-          class="bg-cbvp-800 hover:bg-cbvp-700 text-sm px-3.5 py-1.5 rounded-lg border border-cbvp-700 transition cursor-pointer">
-          Sair
-        </button>
-      </div>
     </header>
 
     <nav class="bg-white border-b border-slate-200">
@@ -740,7 +750,65 @@
       </div>
     </div>
   </div>
+<!-- MODAL 7: RECUPERAR SENHA (ESQUECI MINHA SENHA) -->
+  <div id="modal-recuperar-senha" class="hidden fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+        <h3 class="text-lg font-bold text-slate-800">Recuperar Senha</h3>
+        <button type="button" onclick="fecharModal('modal-recuperar-senha')" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">×</button>
+      </div>
+      <form id="form-recuperar-senha" class="space-y-4 mt-4 text-sm">
+        <p class="text-slate-600 text-xs leading-relaxed">
+          Informe o e-mail institucional cadastrado. Enviaremos um link seguro para você cadastrar uma nova senha.
+        </p>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">E-mail Institucional *</label>
+          <input type="email" id="rec-email" required placeholder="secretaria@cbvp.org.br"
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cbvp-600 outline-none" />
+        </div>
+        <div id="rec-feedback" class="hidden text-xs rounded-lg p-3"></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="fecharModal('modal-recuperar-senha')" class="px-4 py-2 border border-slate-300 rounded-lg cursor-pointer">Cancelar</button>
+          <button type="submit" id="btn-enviar-recuperacao" class="bg-cbvp-700 hover:bg-cbvp-800 text-white font-semibold px-4 py-2 rounded-lg cursor-pointer">
+            Enviar Link
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
+  <!-- MODAL 8: DEFINIR / ALTERAR SENHA -->
+  <div id="modal-alterar-senha" class="hidden fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+        <h3 class="text-lg font-bold text-slate-800" id="titulo-modal-senha">Alterar Senha</h3>
+        <button type="button" id="btn-fechar-modal-senha" onclick="fecharModal('modal-alterar-senha')" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">×</button>
+      </div>
+      <form id="form-alterar-senha" class="space-y-4 mt-4 text-sm">
+        <p id="desc-modal-senha" class="text-slate-600 text-xs">
+          Escolha uma nova senha com no mínimo 6 caracteres.
+        </p>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Nova Senha *</label>
+          <input type="password" id="nova-senha" required minlength="6" placeholder="Mínimo 6 caracteres"
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cbvp-600 outline-none" />
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Confirmar Nova Senha *</label>
+          <input type="password" id="confirmar-nova-senha" required minlength="6" placeholder="Repita a nova senha"
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-cbvp-600 outline-none" />
+        </div>
+        <div id="senha-feedback" class="hidden text-xs rounded-lg p-3"></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btn-cancelar-modal-senha" onclick="fecharModal('modal-alterar-senha')" class="px-4 py-2 border border-slate-300 rounded-lg cursor-pointer">Cancelar</button>
+          <button type="submit" id="btn-salvar-nova-senha" class="bg-cbvp-700 hover:bg-cbvp-800 text-white font-semibold px-4 py-2 rounded-lg cursor-pointer">
+            Salvar Nova Senha
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+        
   <script>
     const SUPABASE_URL = 'https://raywthdcwlukneipgxgm.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_89TRz6AsrKKldgqcDQa8hg_UsqLzDP1';
