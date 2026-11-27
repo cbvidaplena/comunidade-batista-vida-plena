@@ -107,6 +107,9 @@
         <button data-tab="tab-membros" class="tab-btn py-3.5 border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">
           Membresia
         </button>
+        <button data-tab="tab-dependentes" class="tab-btn py-3.5 border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">
+          Dependentes (Filhos)
+        </button>
         <button data-tab="tab-ministerios" class="tab-btn py-3.5 border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">
           Ministérios & Voluntários
         </button>
@@ -124,7 +127,7 @@
 
       <!-- ABA 1: RESUMO & QUÓRUM -->
       <section id="tab-resumo" class="tab-content space-y-6">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
             <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Membros Ativos (Quórum)</p>
             <p class="text-3xl font-bold text-cbvp-700 mt-1" id="kpi-ativos">0</p>
@@ -134,6 +137,11 @@
             <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Cadastrado</p>
             <p class="text-3xl font-bold text-slate-800 mt-1" id="kpi-total">0</p>
             <p class="text-xs text-slate-400 mt-1">Inclui inativos e transferidos</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Dependentes (Não Membros)</p>
+            <p class="text-3xl font-bold text-emerald-700 mt-1" id="kpi-dependentes">0</p>
+            <p class="text-xs text-slate-400 mt-1">Filhos vinculados sem quórum (RN02)</p>
           </div>
           <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
             <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Atuações Ministeriais Ativas</p>
@@ -176,6 +184,7 @@
               <tr>
                 <th class="px-4 py-3">ID Único</th>
                 <th class="px-4 py-3">Nome Completo</th>
+                <th class="px-4 py-3">Núcleo Familiar</th>
                 <th class="px-4 py-3">Atuação / Interesse</th>
                 <th class="px-4 py-3">WhatsApp</th>
                 <th class="px-4 py-3">Status</th>
@@ -183,6 +192,46 @@
               </tr>
             </thead>
             <tbody id="tabela-membros-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ABA 2.5: DEPENDENTES (FILHOS NÃO MEMBROS) -->
+      <section id="tab-dependentes" class="tab-content hidden space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-1 gap-2">
+            <input type="text" id="busca-dependente" placeholder="Buscar por nome do filho(a) ou responsável..."
+              class="w-full sm:max-w-sm px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-sm outline-none focus:border-cbvp-600" />
+            <select id="filtro-situacao-dependente"
+              class="px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm outline-none focus:border-cbvp-600">
+              <option value="">Todas as situações</option>
+              <option value="Criança / Menor">Criança / Menor</option>
+              <option value="Adulto Não Membro">Adulto Não Membro</option>
+            </select>
+          </div>
+          <button id="btn-novo-dependente"
+            class="hidden bg-cbvp-700 hover:bg-cbvp-800 text-white text-sm font-semibold px-4 py-2 rounded-lg transition cursor-pointer">
+            + Cadastrar Filho Não Membro
+          </button>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
+          <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
+            <h3 class="font-bold text-slate-800 text-sm">Filhos Não Membros Vinculados (Tabela: dependentes_filhos)</h3>
+            <span class="text-xs text-slate-500">Não contabilizados no quórum assemblear (RN02)</span>
+          </div>
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-100 text-slate-600 uppercase text-xs">
+              <tr>
+                <th class="px-4 py-3">ID Dep.</th>
+                <th class="px-4 py-3">Nome do Filho(a)</th>
+                <th class="px-4 py-3">Data de Nascimento</th>
+                <th class="px-4 py-3">Situação</th>
+                <th class="px-4 py-3">Membro Responsável</th>
+                <th class="px-4 py-3 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-dependentes-body" class="divide-y divide-slate-200"></tbody>
           </table>
         </div>
       </section>
@@ -239,6 +288,7 @@
                 <th class="px-4 py-3">Membro</th>
                 <th class="px-4 py-3">Área Desejada</th>
                 <th class="px-4 py-3">Função Desejada</th>
+                <th class="px-4 py-3 text-right">Ação</th>
               </tr>
             </thead>
             <tbody id="tabela-interesse-body" class="divide-y divide-slate-200"></tbody>
@@ -325,7 +375,7 @@
     </main>
   </div>
 
-  <!-- MODAL 1: CADASTRO / EDIÇÃO DE MEMBRO (COM ÁREA DE ATUAÇÃO E INTERESSE) -->
+  <!-- MODAL 1: CADASTRO / EDIÇÃO DE MEMBRO -->
   <div id="modal-membro" class="hidden fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-xl my-8 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center pb-3 border-b border-slate-200">
@@ -336,14 +386,13 @@
       <form id="form-membro" class="space-y-5 mt-4 text-sm">
         <input type="hidden" id="membro-id-edit" />
 
-        <!-- Alerta de erro dentro do modal para ficar bem visível -->
         <div id="modal-membro-erro" class="hidden text-sm text-red-700 bg-red-50 border border-red-300 rounded-lg p-3"></div>
 
         <p class="text-xs bg-amber-50 text-amber-800 border border-amber-200 p-2.5 rounded-lg">
           <strong>LGPD (RN10):</strong> Não insira CPF, RG ou dados médicos. O código <code>VP[Ano]-[Sequencial]</code> é gerado automaticamente ao salvar.
         </p>
 
-        <!-- BLOCO A: DADOS PESSOAIS -->
+        <!-- BLOCO 1: DADOS PESSOAIS -->
         <div>
           <h4 class="font-bold text-cbvp-800 uppercase text-xs tracking-wider mb-3 border-b border-slate-200 pb-1">1. Dados Pessoais e Contato</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -389,9 +438,56 @@
           </div>
         </div>
 
-        <!-- BLOCO B: VIDA ECLESIÁSTICA -->
+        <!-- BLOCO 2: VÍNCULOS FAMILIARES (FILIAÇÃO, CÔNJUGE E FILHOS NÃO MEMBROS) -->
         <div>
-          <h4 class="font-bold text-cbvp-800 uppercase text-xs tracking-wider mb-3 border-b border-slate-200 pb-1">2. Dados Eclesiásticos e Situação</h4>
+          <h4 class="font-bold text-cbvp-800 uppercase text-xs tracking-wider mb-3 border-b border-slate-200 pb-1">
+            2. Vínculos Familiares (Filiação, Cônjuge e Filhos Não Membros)
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Mãe (Membro)</label>
+              <select id="membro-id-mae" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white text-xs">
+                <option value="">Não vinculada / Não membro</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Pai (Membro)</label>
+              <select id="membro-id-pai" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white text-xs">
+                <option value="">Não vinculado / Não membro</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Cônjuge (Membro)</label>
+              <select id="membro-id-conjuge" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white text-xs">
+                <option value="">Sem cônjuge membro</option>
+              </select>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">
+            Nota: Ao selecionar um cônjuge membro, o vínculo recíproco é atualizado automaticamente no cadastro dele(a) também.
+          </p>
+
+          <!-- Sub-bloco: Filhos Não Membros (dependentes_filhos) -->
+          <div class="mt-4 bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold text-emerald-900">Filhos Não Membros (Dependentes — RN02)</p>
+                <p class="text-[11px] text-emerald-700">Cadastre filhos não batizados/não membros sob responsabilidade deste membro.</p>
+              </div>
+              <button type="button" onclick="adicionarLinhaDependenteModal()"
+                class="text-xs bg-emerald-700 hover:bg-emerald-800 text-white px-2.5 py-1 rounded-md font-medium cursor-pointer whitespace-nowrap">
+                + Adicionar Filho(a)
+              </button>
+            </div>
+
+            <div id="membro-dependentes-existentes" class="hidden text-xs bg-white p-2.5 rounded-lg border border-emerald-200 space-y-1"></div>
+            <div id="lista-linhas-dependentes-modal" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- BLOCO 3: VIDA ECLESIÁSTICA -->
+        <div>
+          <h4 class="font-bold text-cbvp-800 uppercase text-xs tracking-wider mb-3 border-b border-slate-200 pb-1">3. Dados Eclesiásticos e Situação</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block font-medium text-slate-700 mb-1">Data de Conversão</label>
@@ -439,48 +535,37 @@
           </div>
         </div>
 
-        <!-- BLOCO C: ÁREA EM QUE ATUA E ÁREA DE INTERESSE (OPCIONAL) -->
-        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
-          <h4 class="font-bold text-cbvp-800 uppercase text-xs tracking-wider border-b border-slate-200 pb-1">3. Ministérios: Área em que Atua & Área de Interesse (Opcional)</h4>
-
-          <div id="membro-vinculos-existentes" class="hidden text-xs bg-white p-3 rounded-lg border border-slate-200 space-y-1"></div>
-
-          <!-- Área em que atua -->
+        <!-- BLOCO 4: MÚLTIPLAS ÁREAS DE ATUAÇÃO E INTERESSE -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-5">
           <div>
-            <p class="text-xs font-semibold text-slate-700 mb-2">Adicionar Área em que Atua (Serviço Atual):</p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <select id="membro-atuacao-area" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs">
-                  <option value="">Nenhuma área selecionada</option>
-                </select>
-              </div>
-              <div>
-                <select id="membro-atuacao-funcao" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs">
-                  <option value="">Selecione a função...</option>
-                </select>
-              </div>
-              <div>
-                <input type="date" id="membro-atuacao-inicio" title="Data de início na área"
-                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs" />
-              </div>
-            </div>
+            <h4 class="font-bold text-cbvp-800 uppercase text-xs tracking-wider border-b border-slate-200 pb-1">
+              4. Ministérios: Áreas em que Atua & Áreas de Interesse (Múltipla Escolha)
+            </h4>
+            <p class="text-[11px] text-slate-500 mt-1">Você pode adicionar quantas áreas de atuação e quantas áreas de interesse desejar para este membro.</p>
           </div>
 
-          <!-- Área de interesse -->
-          <div>
-            <p class="text-xs font-semibold text-slate-700 mb-2">Adicionar Área de Interesse (Voluntariado):</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <select id="membro-interesse-area" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs">
-                  <option value="">Nenhum interesse selecionado</option>
-                </select>
-              </div>
-              <div>
-                <select id="membro-interesse-funcao" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs">
-                  <option value="">Selecione a função desejada...</option>
-                </select>
-              </div>
+          <div id="membro-vinculos-existentes" class="hidden text-xs bg-white p-3 rounded-lg border border-slate-200 space-y-1.5"></div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold text-slate-700">Áreas em que Atua (Serviço Atual):</p>
+              <button type="button" onclick="adicionarLinhaAtuacao()"
+                class="text-xs bg-cbvp-700 hover:bg-cbvp-800 text-white px-2.5 py-1 rounded-md font-medium cursor-pointer">
+                + Adicionar Área de Atuação
+              </button>
             </div>
+            <div id="lista-linhas-atuacao" class="space-y-2"></div>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-slate-200">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold text-slate-700">Áreas de Interesse (Voluntariado):</p>
+              <button type="button" onclick="adicionarLinhaInteresse()"
+                class="text-xs bg-sky-700 hover:bg-sky-800 text-white px-2.5 py-1 rounded-md font-medium cursor-pointer">
+                + Adicionar Área de Interesse
+              </button>
+            </div>
+            <div id="lista-linhas-interesse" class="space-y-2"></div>
           </div>
         </div>
 
@@ -583,6 +668,45 @@
     </div>
   </div>
 
+  <!-- MODAL 5: CADASTRO / EDIÇÃO DE DEPENDENTE (FILHO NÃO MEMBRO) -->
+  <div id="modal-dependente" class="hidden fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+        <h3 class="text-lg font-bold text-slate-800" id="modal-dep-titulo">Cadastrar Filho Não Membro</h3>
+        <button type="button" onclick="fecharModal('modal-dependente')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <form id="form-dependente" class="space-y-4 mt-4 text-sm">
+        <input type="hidden" id="dep-id-edit" />
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Membro Responsável (Pai ou Mãe) *</label>
+          <select id="dep-responsavel" required class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"></select>
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Nome Completo do Filho(a) *</label>
+          <input type="text" id="dep-nome" required maxlength="100" placeholder="Nome completo"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Data de Nascimento</label>
+          <input type="date" id="dep-nascimento" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Situação *</label>
+          <select id="dep-situacao" required class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            <option value="Criança / Menor">Criança / Menor</option>
+            <option value="Adulto Não Membro">Adulto Não Membro</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+          <button type="button" onclick="fecharModal('modal-dependente')" class="px-4 py-2 border border-slate-300 rounded-lg">Cancelar</button>
+          <button type="submit" id="btn-salvar-dep" class="bg-cbvp-700 hover:bg-cbvp-800 text-white font-semibold px-4 py-2 rounded-lg cursor-pointer">
+            Salvar Dependente
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     const SUPABASE_URL = 'https://raywthdcwlukneipgxgm.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_89TRz6AsrKKldgqcDQa8hg_UsqLzDP1';
@@ -593,6 +717,7 @@
       usuario: null,
       perfil: null,
       membros: [],
+      dependentes: [],
       statusList: [],
       areas: [],
       funcoes: [],
@@ -684,6 +809,7 @@
 
       if (p === 'secretaria') {
         document.getElementById('btn-novo-membro').classList.remove('hidden');
+        document.getElementById('btn-novo-dependente').classList.remove('hidden');
         document.getElementById('acoes-secretaria-ministerio').classList.remove('hidden');
         document.getElementById('btn-novo-mandato').classList.remove('hidden');
         document.getElementById('nav-igreja').classList.remove('hidden');
@@ -701,6 +827,7 @@
         resFuncoes,
         resCargos,
         resMembros,
+        resDependentes,
         resAtuacoes,
         resInteresses,
         resHistCargos,
@@ -711,6 +838,7 @@
         db.from('funcoes_area').select('*').order('nome_funcao'),
         db.from('cargos').select('*').order('id_cargo'),
         db.from('membros').select('*').order('nome_completo'),
+        db.from('dependentes_filhos').select('*').order('nome_filho'),
         db.from('membro_area_atuacao').select('*').order('data_inicio', { ascending: false }),
         db.from('membro_area_interesse').select('*').order('data_registro', { ascending: true }),
         db.from('historico_cargos').select('*').order('data_inicio', { ascending: false }),
@@ -722,6 +850,7 @@
       estado.funcoes = resFuncoes.data || [];
       estado.cargos = resCargos.data || [];
       estado.membros = resMembros.data || [];
+      estado.dependentes = resDependentes.data || [];
       estado.atuacoes = resAtuacoes.data || [];
       estado.interesses = resInteresses.data || [];
       estado.historicoCargos = resHistCargos.data || [];
@@ -730,13 +859,13 @@
       preencherSelects();
       renderizarResumo();
       renderizarMembros();
+      renderizarDependentes();
       renderizarMinisterios();
       renderizarCargos();
       preencherFormIgreja();
     }
 
     function preencherSelects() {
-      // Status
       const filtroStatus = document.getElementById('filtro-status-membro');
       const modalStatus = document.getElementById('membro-status');
       filtroStatus.innerHTML = '<option value="">Todos os status</option>';
@@ -746,35 +875,182 @@
         modalStatus.innerHTML += `<option value="${s.id_status}">${s.descricao}</option>`;
       });
 
-      // Áreas (filtro, modal ministério e modal membro)
       const filtroArea = document.getElementById('filtro-area-ministerio');
       const minArea = document.getElementById('min-area');
-      const memAtArea = document.getElementById('membro-atuacao-area');
-      const memIntArea = document.getElementById('membro-interesse-area');
-
       filtroArea.innerHTML = '<option value="">Todas as áreas permitidas</option>';
       minArea.innerHTML = '<option value="">Selecione a área...</option>';
-      memAtArea.innerHTML = '<option value="">Nenhuma área de atuação...</option>';
-      memIntArea.innerHTML = '<option value="">Nenhuma área de interesse...</option>';
 
       estado.areas.forEach(a => {
         filtroArea.innerHTML += `<option value="${a.id_area}">${a.nome_area}</option>`;
         minArea.innerHTML += `<option value="${a.id_area}">${a.nome_area}</option>`;
-        memAtArea.innerHTML += `<option value="${a.id_area}">${a.nome_area}</option>`;
-        memIntArea.innerHTML += `<option value="${a.id_area}">${a.nome_area}</option>`;
       });
 
-      // Membros nos modais
       const ativos = estado.membros.filter(m => m.id_status === 1);
       const optsMembros = '<option value="">Selecione o membro...</option>' +
         ativos.map(m => `<option value="${m.id_membro}">${m.id_membro} — ${m.nome_completo}</option>`).join('');
       document.getElementById('min-membro').innerHTML = optsMembros;
       document.getElementById('cargo-membro').innerHTML = optsMembros;
 
-      // Cargos
+      const optsTodosMembros = '<option value="">Selecione o responsável...</option>' +
+        estado.membros.map(m => `<option value="${m.id_membro}">${m.id_membro} — ${m.nome_completo}</option>`).join('');
+      document.getElementById('dep-responsavel').innerHTML = optsTodosMembros;
+
       document.getElementById('cargo-id').innerHTML = '<option value="">Selecione o cargo...</option>' +
         estado.cargos.map(c => `<option value="${c.id_cargo}">${c.nome_cargo}</option>`).join('');
     }
+
+    function preencherSelectsFamiliares(excluirIdMembro = null) {
+      const candidatos = estado.membros.filter(m => m.id_membro !== excluirIdMembro);
+      const opts = candidatos.map(m => `<option value="${m.id_membro}">${m.id_membro} — ${m.nome_completo}</option>`).join('');
+
+      document.getElementById('membro-id-mae').innerHTML =
+        '<option value="">Não vinculada / Não membro</option>' + opts;
+      document.getElementById('membro-id-pai').innerHTML =
+        '<option value="">Não vinculado / Não membro</option>' + opts;
+      document.getElementById('membro-id-conjuge').innerHTML =
+        '<option value="">Sem cônjuge membro</option>' + opts;
+    }
+
+    // -------------------------------------------------------------------------
+    // LINHAS DINÂMICAS DE FILHOS NÃO MEMBROS NO MODAL DE MEMBRO
+    // -------------------------------------------------------------------------
+    window.adicionarLinhaDependenteModal = () => {
+      const container = document.getElementById('lista-linhas-dependentes-modal');
+      const div = document.createElement('div');
+      div.className = 'linha-dependente-modal grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-2 rounded-lg border border-emerald-200';
+      div.innerHTML = `
+        <div class="sm:col-span-5">
+          <input type="text" placeholder="Nome completo do filho(a)..." maxlength="100"
+            class="inp-dep-nome w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-md text-xs" />
+        </div>
+        <div class="sm:col-span-3">
+          <input type="date" title="Data de nascimento"
+            class="inp-dep-nasc w-full px-2 py-1.5 bg-white border border-slate-300 rounded-md text-xs" />
+        </div>
+        <div class="sm:col-span-3">
+          <select class="sel-dep-sit w-full px-2 py-1.5 bg-white border border-slate-300 rounded-md text-xs">
+            <option value="Criança / Menor">Criança / Menor</option>
+            <option value="Adulto Não Membro">Adulto Não Membro</option>
+          </select>
+        </div>
+        <div class="sm:col-span-1 text-right">
+          <button type="button" onclick="this.closest('.linha-dependente-modal').remove()"
+            class="text-red-600 hover:text-red-800 font-bold text-sm px-2 py-1 cursor-pointer" title="Remover linha">&times;</button>
+        </div>
+      `;
+      container.appendChild(div);
+    };
+
+    function atualizarDependentesNoModal(idMembro) {
+      const boxDep = document.getElementById('membro-dependentes-existentes');
+      const deps = estado.dependentes.filter(d => d.id_responsavel === idMembro);
+
+      if (deps.length) {
+        let html = '<p class="font-semibold text-emerald-900 mb-1">Filhos não membros já vinculados a este responsável:</p>';
+        deps.forEach(d => {
+          html += `
+            <div class="flex items-center justify-between py-0.5 text-slate-700">
+              <span>• <strong>${d.nome_filho}</strong> (${d.situacao}${d.data_nascimento ? ` • Nasc.: ${formatarData(d.data_nascimento)}` : ''})</span>
+              <button type="button" onclick="removerDependenteModal(${d.id_dependente}, '${idMembro}')"
+                class="text-[11px] text-red-600 hover:underline cursor-pointer">Excluir</button>
+            </div>`;
+        });
+        boxDep.innerHTML = html;
+        boxDep.classList.remove('hidden');
+      } else {
+        boxDep.classList.add('hidden');
+      }
+    }
+
+    window.removerDependenteModal = async (idDependente, idMembro) => {
+      if (!confirm('Remover este registro da tabela dependentes_filhos?')) return;
+      const { error } = await db.from('dependentes_filhos').delete().eq('id_dependente', idDependente);
+      if (error) {
+        alert(`Erro ao excluir dependente: ${error.message}`);
+        return;
+      }
+      await carregarTodosDados();
+      atualizarDependentesNoModal(idMembro);
+    };
+
+    // -------------------------------------------------------------------------
+    // LINHAS DINÂMICAS DE MÚLTIPLAS ÁREAS NO MODAL DE MEMBRO
+    // -------------------------------------------------------------------------
+    function gerarOptionsAreas(placeholder) {
+      return `<option value="">${placeholder}</option>` +
+        estado.areas.map(a => `<option value="${a.id_area}">${a.nome_area}</option>`).join('');
+    }
+
+    window.adicionarLinhaAtuacao = () => {
+      const container = document.getElementById('lista-linhas-atuacao');
+      const hoje = new Date().toISOString().split('T')[0];
+      const div = document.createElement('div');
+      div.className = 'linha-atuacao grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-2 rounded-lg border border-slate-200';
+      div.innerHTML = `
+        <div class="sm:col-span-5">
+          <select class="sel-at-area w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-md text-xs">
+            ${gerarOptionsAreas('Selecione a área em que atua...')}
+          </select>
+        </div>
+        <div class="sm:col-span-4">
+          <select class="sel-at-funcao w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-md text-xs">
+            <option value="">Selecione a função...</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <input type="date" value="${hoje}" title="Data de início"
+            class="inp-at-inicio w-full px-2 py-1.5 bg-white border border-slate-300 rounded-md text-xs" />
+        </div>
+        <div class="sm:col-span-1 text-right">
+          <button type="button" onclick="this.closest('.linha-atuacao').remove()"
+            class="text-red-600 hover:text-red-800 font-bold text-sm px-2 py-1 cursor-pointer" title="Remover linha">&times;</button>
+        </div>
+      `;
+
+      const selArea = div.querySelector('.sel-at-area');
+      const selFunc = div.querySelector('.sel-at-funcao');
+      selArea.addEventListener('change', () => {
+        const areaId = parseInt(selArea.value, 10);
+        const funcoesFiltradas = estado.funcoes.filter(f => f.id_area === areaId);
+        selFunc.innerHTML = '<option value="">Selecione a função...</option>' +
+          funcoesFiltradas.map(f => `<option value="${f.id_funcao}">${f.nome_funcao}</option>`).join('');
+      });
+
+      container.appendChild(div);
+    };
+
+    window.adicionarLinhaInteresse = () => {
+      const container = document.getElementById('lista-linhas-interesse');
+      const div = document.createElement('div');
+      div.className = 'linha-interesse grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-white p-2 rounded-lg border border-slate-200';
+      div.innerHTML = `
+        <div class="sm:col-span-6">
+          <select class="sel-int-area w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-md text-xs">
+            ${gerarOptionsAreas('Selecione a área de interesse...')}
+          </select>
+        </div>
+        <div class="sm:col-span-5">
+          <select class="sel-int-funcao w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-md text-xs">
+            <option value="">Selecione a função desejada...</option>
+          </select>
+        </div>
+        <div class="sm:col-span-1 text-right">
+          <button type="button" onclick="this.closest('.linha-interesse').remove()"
+            class="text-red-600 hover:text-red-800 font-bold text-sm px-2 py-1 cursor-pointer" title="Remover linha">&times;</button>
+        </div>
+      `;
+
+      const selArea = div.querySelector('.sel-int-area');
+      const selFunc = div.querySelector('.sel-int-funcao');
+      selArea.addEventListener('change', () => {
+        const areaId = parseInt(selArea.value, 10);
+        const funcoesFiltradas = estado.funcoes.filter(f => f.id_area === areaId);
+        selFunc.innerHTML = '<option value="">Selecione a função desejada...</option>' +
+          funcoesFiltradas.map(f => `<option value="${f.id_funcao}">${f.nome_funcao}</option>`).join('');
+      });
+
+      container.appendChild(div);
+    };
 
     function renderizarResumo() {
       const ativos = estado.membros.filter(m => m.id_status === 1).length;
@@ -782,6 +1058,7 @@
 
       document.getElementById('kpi-ativos').textContent = ativos;
       document.getElementById('kpi-total').textContent = estado.membros.length;
+      document.getElementById('kpi-dependentes').textContent = estado.dependentes.length;
       document.getElementById('kpi-atuacoes').textContent = atuacoesAtivas;
       document.getElementById('kpi-interesses').textContent = estado.interesses.length;
 
@@ -810,7 +1087,7 @@
 
       const tbody = document.getElementById('tabela-membros-body');
       if (!filtrados.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Nenhum membro encontrado.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400">Nenhum membro encontrado.</td></tr>';
         return;
       }
 
@@ -821,33 +1098,59 @@
           ? 'bg-cbvp-100 text-cbvp-800'
           : (descStatus === 'Transferido' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700');
 
-        // Resumo de atuação e interesse do membro
+        // Núcleo familiar
+        const famItens = [];
+        if (m.id_conjuge) {
+          const cj = estado.membros.find(x => x.id_membro === m.id_conjuge);
+          famItens.push(`Cônjuge: ${cj ? cj.nome_completo : m.id_conjuge}`);
+        }
+        if (m.id_mae) {
+          const mae = estado.membros.find(x => x.id_membro === m.id_mae);
+          famItens.push(`Mãe: ${mae ? mae.nome_completo : m.id_mae}`);
+        }
+        if (m.id_pai) {
+          const pai = estado.membros.find(x => x.id_membro === m.id_pai);
+          famItens.push(`Pai: ${pai ? pai.nome_completo : m.id_pai}`);
+        }
+        const filhosDep = estado.dependentes.filter(d => d.id_responsavel === m.id_membro);
+        if (filhosDep.length) {
+          famItens.push(`Filhos não membros: ${filhosDep.map(f => f.nome_filho).join(', ')}`);
+        }
+
+        const resumoFam = famItens.length
+          ? famItens.map(txt => `<div class="text-xs text-slate-600">${txt}</div>`).join('')
+          : '<span class="text-xs text-slate-400">—</span>';
+
+        // Ministérios
         const ats = estado.atuacoes
           .filter(a => a.id_membro === m.id_membro && !a.data_fim)
           .map(a => {
             const ar = estado.areas.find(x => x.id_area === a.id_area);
-            return ar ? ar.nome_area : '';
+            const fn = estado.funcoes.find(x => x.id_funcao === a.id_funcao);
+            return ar ? `${ar.nome_area}${fn ? ` (${fn.nome_funcao})` : ''}` : '';
           }).filter(Boolean);
 
         const ints = estado.interesses
           .filter(i => i.id_membro === m.id_membro)
           .map(i => {
             const ar = estado.areas.find(x => x.id_area === i.id_area);
-            return ar ? ar.nome_area : '';
+            const fn = estado.funcoes.find(x => x.id_funcao === i.id_funcao);
+            return ar ? `${ar.nome_area}${fn ? ` (${fn.nome_funcao})` : ''}` : '';
           }).filter(Boolean);
 
         let resumoMin = '';
-        if (ats.length) resumoMin += `<div class="text-xs text-cbvp-800 font-medium">Atua: ${ats.join(', ')}</div>`;
-        if (ints.length) resumoMin += `<div class="text-xs text-sky-700">Interesse: ${ints.join(', ')}</div>`;
+        if (ats.length) resumoMin += `<div class="text-xs text-cbvp-800 font-medium">Atua: ${ats.join(' • ')}</div>`;
+        if (ints.length) resumoMin += `<div class="text-xs text-sky-700 mt-0.5">Interesse: ${ints.join(' • ')}</div>`;
         if (!resumoMin) resumoMin = '<span class="text-xs text-slate-400">—</span>';
 
         return `
           <tr class="hover:bg-slate-50">
-            <td class="px-4 py-3 font-mono font-semibold text-cbvp-800">${m.id_membro}</td>
+            <td class="px-4 py-3 font-mono font-semibold text-cbvp-800 whitespace-nowrap">${m.id_membro}</td>
             <td class="px-4 py-3 font-medium text-slate-900">${m.nome_completo}</td>
+            <td class="px-4 py-3">${resumoFam}</td>
             <td class="px-4 py-3">${resumoMin}</td>
-            <td class="px-4 py-3 text-slate-600">${m.telefone_whatsapp || '—'}</td>
-            <td class="px-4 py-3">
+            <td class="px-4 py-3 text-slate-600 whitespace-nowrap">${m.telefone_whatsapp || '—'}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeCor}">${descStatus}</span>
             </td>
             <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
@@ -866,6 +1169,118 @@
         `;
       }).join('');
     }
+
+    // -------------------------------------------------------------------------
+    // RENDERIZAÇÃO E CRUD DA ABA DEPENDENTES (dependentes_filhos)
+    // -------------------------------------------------------------------------
+    function renderizarDependentes() {
+      const termo = document.getElementById('busca-dependente').value.toLowerCase();
+      const sitFiltro = document.getElementById('filtro-situacao-dependente').value;
+      const ehSecretaria = estado.perfil.perfil === 'secretaria';
+
+      const filtrados = estado.dependentes.filter(d => {
+        const resp = estado.membros.find(m => m.id_membro === d.id_responsavel);
+        const nomeResp = resp ? resp.nome_completo.toLowerCase() : '';
+        const bateTexto = d.nome_filho.toLowerCase().includes(termo) ||
+                          d.id_responsavel.toLowerCase().includes(termo) ||
+                          nomeResp.includes(termo);
+        const bateSit = !sitFiltro || d.situacao === sitFiltro;
+        return bateTexto && bateSit;
+      });
+
+      const tbody = document.getElementById('tabela-dependentes-body');
+      if (!filtrados.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Nenhum filho não membro cadastrado.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map(d => {
+        const resp = estado.membros.find(m => m.id_membro === d.id_responsavel);
+        const badgeSit = d.situacao === 'Criança / Menor'
+          ? 'bg-emerald-100 text-emerald-800'
+          : 'bg-sky-100 text-sky-800';
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-3 font-mono text-xs text-slate-500">#${d.id_dependente}</td>
+            <td class="px-4 py-3 font-medium text-slate-900">${d.nome_filho}</td>
+            <td class="px-4 py-3 text-slate-600">${formatarData(d.data_nascimento)}</td>
+            <td class="px-4 py-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeSit}">${d.situacao}</span>
+            </td>
+            <td class="px-4 py-3 text-slate-700">
+              <span class="font-mono text-xs font-semibold text-cbvp-800">${d.id_responsavel}</span>
+              ${resp ? ` — ${resp.nome_completo}` : ''}
+            </td>
+            <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+              ${ehSecretaria ? `
+                <button onclick="editarDependente(${d.id_dependente})"
+                  class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-800 px-2.5 py-1 rounded cursor-pointer">
+                  Editar
+                </button>
+                <button onclick="excluirDependente(${d.id_dependente})"
+                  class="text-xs text-red-700 hover:underline px-1.5 py-1 cursor-pointer">
+                  Excluir
+                </button>` : '—'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('btn-novo-dependente').addEventListener('click', () => {
+      document.getElementById('form-dependente').reset();
+      document.getElementById('dep-id-edit').value = '';
+      document.getElementById('modal-dep-titulo').textContent = 'Cadastrar Filho Não Membro';
+      abrirModal('modal-dependente');
+    });
+
+    window.editarDependente = (idDependente) => {
+      const d = estado.dependentes.find(item => item.id_dependente === idDependente);
+      if (!d) return;
+      document.getElementById('dep-id-edit').value = d.id_dependente;
+      document.getElementById('modal-dep-titulo').textContent = `Editar Dependente (#${d.id_dependente})`;
+      document.getElementById('dep-responsavel').value = d.id_responsavel || '';
+      document.getElementById('dep-nome').value = d.nome_filho || '';
+      document.getElementById('dep-nascimento').value = d.data_nascimento || '';
+      document.getElementById('dep-situacao').value = d.situacao || 'Criança / Menor';
+      abrirModal('modal-dependente');
+    };
+
+    window.excluirDependente = async (idDependente) => {
+      if (!confirm('Deseja realmente excluir este registro de dependentes_filhos? (Use quando o filho se batizar e passar a ser membro).')) return;
+      const { error } = await db.from('dependentes_filhos').delete().eq('id_dependente', idDependente);
+      if (error) {
+        mostrarAlerta(`Erro ao excluir dependente: ${error.message}`, 'erro');
+        return;
+      }
+      mostrarAlerta('Registro de dependente removido com sucesso!', 'sucesso');
+      await carregarTodosDados();
+    };
+
+    document.getElementById('form-dependente').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const idEdit = document.getElementById('dep-id-edit').value;
+      const payload = {
+        id_responsavel: document.getElementById('dep-responsavel').value,
+        nome_filho: document.getElementById('dep-nome').value.trim(),
+        data_nascimento: document.getElementById('dep-nascimento').value || null,
+        situacao: document.getElementById('dep-situacao').value
+      };
+
+      const res = idEdit
+        ? await db.from('dependentes_filhos').update(payload).eq('id_dependente', parseInt(idEdit, 10))
+        : await db.from('dependentes_filhos').insert([payload]);
+
+      if (res.error) {
+        mostrarAlerta(`Erro ao salvar dependente: ${res.error.message}`, 'erro');
+        return;
+      }
+
+      fecharModal('modal-dependente');
+      mostrarAlerta('Dependente salvo com sucesso!', 'sucesso');
+      await carregarTodosDados();
+    });
 
     function renderizarMinisterios() {
       const areaFiltro = document.getElementById('filtro-area-ministerio').value;
@@ -915,9 +1330,16 @@
             <td class="px-4 py-3 font-medium">${membro ? membro.nome_completo : i.id_membro}</td>
             <td class="px-4 py-3">${area ? area.nome_area : i.id_area}</td>
             <td class="px-4 py-3">${funcao ? funcao.nome_funcao : i.id_funcao}</td>
+            <td class="px-4 py-3 text-right">
+              ${ehSecretaria ? `
+                <button onclick="removerInteresse(${i.id_interesse})"
+                  class="text-xs text-red-700 hover:underline cursor-pointer">
+                  Remover
+                </button>` : '—'}
+            </td>
           </tr>
         `;
-      }).join('') : '<tr><td colspan="4" class="px-4 py-5 text-center text-slate-400">Nenhum interesse registrado.</td></tr>';
+      }).join('') : '<tr><td colspan="5" class="px-4 py-5 text-center text-slate-400">Nenhum interesse registrado.</td></tr>';
     }
 
     function renderizarCargos() {
@@ -961,28 +1383,77 @@
       document.getElementById('membro-id-edit').value = '';
       document.getElementById('modal-membro-titulo').textContent = 'Cadastrar Novo Membro';
       document.getElementById('membro-status').value = '1';
-      document.getElementById('membro-atuacao-inicio').value = new Date().toISOString().split('T')[0];
-      document.getElementById('membro-atuacao-funcao').innerHTML = '<option value="">Selecione a função...</option>';
-      document.getElementById('membro-interesse-funcao').innerHTML = '<option value="">Selecione a função desejada...</option>';
       document.getElementById('membro-vinculos-existentes').classList.add('hidden');
+      document.getElementById('membro-dependentes-existentes').classList.add('hidden');
+
+      preencherSelectsFamiliares(null);
+
+      document.getElementById('lista-linhas-dependentes-modal').innerHTML = '';
+      document.getElementById('lista-linhas-atuacao').innerHTML = '';
+      document.getElementById('lista-linhas-interesse').innerHTML = '';
+      adicionarLinhaAtuacao();
+      adicionarLinhaInteresse();
+
       abrirModal('modal-membro');
     });
 
-    // Atualiza funções dentro do modal de Membro ao escolher Área de Atuação
-    document.getElementById('membro-atuacao-area').addEventListener('change', (e) => {
-      const areaId = parseInt(e.target.value, 10);
-      const funcoesFiltradas = estado.funcoes.filter(f => f.id_area === areaId);
-      document.getElementById('membro-atuacao-funcao').innerHTML = '<option value="">Selecione a função...</option>' +
-        funcoesFiltradas.map(f => `<option value="${f.id_funcao}">${f.nome_funcao}</option>`).join('');
-    });
+    function atualizarVinculosNoModal(idMembro) {
+      const boxVinc = document.getElementById('membro-vinculos-existentes');
+      const ats = estado.atuacoes.filter(a => a.id_membro === idMembro && !a.data_fim);
+      const ints = estado.interesses.filter(i => i.id_membro === idMembro);
 
-    // Atualiza funções dentro do modal de Membro ao escolher Área de Interesse
-    document.getElementById('membro-interesse-area').addEventListener('change', (e) => {
-      const areaId = parseInt(e.target.value, 10);
-      const funcoesFiltradas = estado.funcoes.filter(f => f.id_area === areaId);
-      document.getElementById('membro-interesse-funcao').innerHTML = '<option value="">Selecione a função desejada...</option>' +
-        funcoesFiltradas.map(f => `<option value="${f.id_funcao}">${f.nome_funcao}</option>`).join('');
-    });
+      if (ats.length || ints.length) {
+        let htmlVinc = '<p class="font-semibold text-slate-700 mb-1">Vínculos já cadastrados para este membro:</p>';
+        ats.forEach(a => {
+          const ar = estado.areas.find(x => x.id_area === a.id_area);
+          const fn = estado.funcoes.find(x => x.id_funcao === a.id_funcao);
+          htmlVinc += `
+            <div class="flex items-center justify-between py-0.5 text-cbvp-800">
+              <span>• Atua em: <strong>${ar ? ar.nome_area : ''}</strong> (${fn ? fn.nome_funcao : ''})</span>
+              <button type="button" onclick="encerrarAtuacaoModal(${a.id_atuacao}, '${idMembro}')"
+                class="text-[11px] text-red-600 hover:underline cursor-pointer">Encerrar</button>
+            </div>`;
+        });
+        ints.forEach(i => {
+          const ar = estado.areas.find(x => x.id_area === i.id_area);
+          const fn = estado.funcoes.find(x => x.id_funcao === i.id_funcao);
+          htmlVinc += `
+            <div class="flex items-center justify-between py-0.5 text-sky-700">
+              <span>• Interesse em: <strong>${ar ? ar.nome_area : ''}</strong> (${fn ? fn.nome_funcao : ''})</span>
+              <button type="button" onclick="removerInteresseModal(${i.id_interesse}, '${idMembro}')"
+                class="text-[11px] text-red-600 hover:underline cursor-pointer">Remover</button>
+            </div>`;
+        });
+        boxVinc.innerHTML = htmlVinc;
+        boxVinc.classList.remove('hidden');
+      } else {
+        boxVinc.classList.add('hidden');
+      }
+    }
+
+    window.encerrarAtuacaoModal = async (idAtuacao, idMembro) => {
+      const hoje = new Date().toISOString().split('T')[0];
+      const dataFim = prompt('Informe a data de encerramento (AAAA-MM-DD):', hoje);
+      if (!dataFim) return;
+      const { error } = await db.from('membro_area_atuacao').update({ data_fim: dataFim }).eq('id_atuacao', idAtuacao);
+      if (error) {
+        alert(`Erro: ${error.message}`);
+        return;
+      }
+      await carregarTodosDados();
+      atualizarVinculosNoModal(idMembro);
+    };
+
+    window.removerInteresseModal = async (idInteresse, idMembro) => {
+      if (!confirm('Remover este interesse ministerial?')) return;
+      const { error } = await db.from('membro_area_interesse').delete().eq('id_interesse', idInteresse);
+      if (error) {
+        alert(`Erro: ${error.message}`);
+        return;
+      }
+      await carregarTodosDados();
+      atualizarVinculosNoModal(idMembro);
+    };
 
     window.editarMembro = (idMembro) => {
       const m = estado.membros.find(item => item.id_membro === idMembro);
@@ -999,6 +1470,12 @@
       document.getElementById('membro-profissao').value = m.profissao || '';
       document.getElementById('membro-escolaridade').value = m.escolaridade || '';
       document.getElementById('membro-endereco').value = m.endereco || '';
+
+      preencherSelectsFamiliares(m.id_membro);
+      document.getElementById('membro-id-mae').value = m.id_mae || '';
+      document.getElementById('membro-id-pai').value = m.id_pai || '';
+      document.getElementById('membro-id-conjuge').value = m.id_conjuge || '';
+
       document.getElementById('membro-conversao').value = m.data_conversao || '';
       document.getElementById('membro-batismo').value = m.data_batismo || '';
       document.getElementById('membro-forma-batismo').value = m.forma_batismo || '';
@@ -1008,36 +1485,14 @@
       document.getElementById('membro-desligamento').value = m.data_desligamento || '';
       document.getElementById('membro-motivo-desligamento').value = m.motivo_destino_desligamento || '';
 
-      // Reset dos seletores de adição rápida
-      document.getElementById('membro-atuacao-area').value = '';
-      document.getElementById('membro-atuacao-funcao').innerHTML = '<option value="">Selecione a função...</option>';
-      document.getElementById('membro-atuacao-inicio').value = new Date().toISOString().split('T')[0];
-      document.getElementById('membro-interesse-area').value = '';
-      document.getElementById('membro-interesse-funcao').innerHTML = '<option value="">Selecione a função desejada...</option>';
+      document.getElementById('lista-linhas-dependentes-modal').innerHTML = '';
+      document.getElementById('lista-linhas-atuacao').innerHTML = '';
+      document.getElementById('lista-linhas-interesse').innerHTML = '';
+      adicionarLinhaAtuacao();
+      adicionarLinhaInteresse();
 
-      // Mostra vínculos já existentes
-      const boxVinc = document.getElementById('membro-vinculos-existentes');
-      const ats = estado.atuacoes.filter(a => a.id_membro === idMembro && !a.data_fim);
-      const ints = estado.interesses.filter(i => i.id_membro === idMembro);
-
-      if (ats.length || ints.length) {
-        let htmlVinc = '<p class="font-semibold text-slate-700">Vínculos já cadastrados para este membro:</p>';
-        ats.forEach(a => {
-          const ar = estado.areas.find(x => x.id_area === a.id_area);
-          const fn = estado.funcoes.find(x => x.id_funcao === a.id_funcao);
-          htmlVinc += `<p class="text-cbvp-800">• Atua em: <strong>${ar ? ar.nome_area : ''}</strong> (${fn ? fn.nome_funcao : ''})</p>`;
-        });
-        ints.forEach(i => {
-          const ar = estado.areas.find(x => x.id_area === i.id_area);
-          const fn = estado.funcoes.find(x => x.id_funcao === i.id_funcao);
-          htmlVinc += `<p class="text-sky-700">• Interesse em: <strong>${ar ? ar.nome_area : ''}</strong> (${fn ? fn.nome_funcao : ''})</p>`;
-        });
-        boxVinc.innerHTML = htmlVinc;
-        boxVinc.classList.remove('hidden');
-      } else {
-        boxVinc.classList.add('hidden');
-      }
-
+      atualizarDependentesNoModal(idMembro);
+      atualizarVinculosNoModal(idMembro);
       abrirModal('modal-membro');
     };
 
@@ -1053,29 +1508,73 @@
       const dataDeslig = document.getElementById('membro-desligamento').value || null;
       const motivoDeslig = document.getElementById('membro-motivo-desligamento').value.trim() || null;
 
-      // Validação RN08 / RN11
       if (statusObj && statusObj.descricao !== 'Ativo' && (!dataDeslig || !motivoDeslig)) {
         erroModal.textContent = 'Para status Transferido, Inativo ou Falecido, informe a data e o motivo/igreja de destino (RN08/RN11).';
         erroModal.classList.remove('hidden');
         return;
       }
 
-      // Validação dos campos opcionais de ministério dentro do formulário
-      const atArea = document.getElementById('membro-atuacao-area').value;
-      const atFuncao = document.getElementById('membro-atuacao-funcao').value;
-      const atInicio = document.getElementById('membro-atuacao-inicio').value;
-      if (atArea && (!atFuncao || !atInicio)) {
-        erroModal.textContent = 'Se selecionou uma Área em que Atua, escolha também a Função e a Data de Início.';
+      const idMae = document.getElementById('membro-id-mae').value || null;
+      const idPai = document.getElementById('membro-id-pai').value || null;
+      const idConjuge = document.getElementById('membro-id-conjuge').value || null;
+
+      if (idMae && idPai && idMae === idPai) {
+        erroModal.textContent = 'Os campos Mãe e Pai não podem apontar para o mesmo membro.';
         erroModal.classList.remove('hidden');
         return;
       }
 
-      const intArea = document.getElementById('membro-interesse-area').value;
-      const intFuncao = document.getElementById('membro-interesse-funcao').value;
-      if (intArea && !intFuncao) {
-        erroModal.textContent = 'Se selecionou uma Área de Interesse, escolha também a Função desejada.';
-        erroModal.classList.remove('hidden');
-        return;
+      // Coleta linhas de Filhos Não Membros (dependentes_filhos)
+      const novosDependentes = [];
+      for (const row of document.querySelectorAll('.linha-dependente-modal')) {
+        const nomeFilho = row.querySelector('.inp-dep-nome').value.trim();
+        const nascFilho = row.querySelector('.inp-dep-nasc').value || null;
+        const sitFilho = row.querySelector('.sel-dep-sit').value;
+        if (nomeFilho) {
+          novosDependentes.push({
+            nome_filho: nomeFilho,
+            data_nascimento: nascFilho,
+            situacao: sitFilho
+          });
+        }
+      }
+
+      // Coleta e valida todas as linhas de Área em que Atua
+      const novasAtuacoes = [];
+      for (const row of document.querySelectorAll('.linha-atuacao')) {
+        const area = row.querySelector('.sel-at-area').value;
+        const funcao = row.querySelector('.sel-at-funcao').value;
+        const inicio = row.querySelector('.inp-at-inicio').value;
+        if (area) {
+          if (!funcao || !inicio) {
+            erroModal.textContent = 'Em "Áreas em que Atua", preencha também a Função e a Data de Início para cada área selecionada.';
+            erroModal.classList.remove('hidden');
+            return;
+          }
+          novasAtuacoes.push({
+            id_area: parseInt(area, 10),
+            id_funcao: parseInt(funcao, 10),
+            data_inicio: inicio
+          });
+        }
+      }
+
+      // Coleta e valida todas as linhas de Área de Interesse
+      const novosInteresses = [];
+      for (const row of document.querySelectorAll('.linha-interesse')) {
+        const area = row.querySelector('.sel-int-area').value;
+        const funcao = row.querySelector('.sel-int-funcao').value;
+        if (area) {
+          if (!funcao) {
+            erroModal.textContent = 'Em "Áreas de Interesse", selecione também a Função desejada para cada área escolhida.';
+            erroModal.classList.remove('hidden');
+            return;
+          }
+          novosInteresses.push({
+            id_area: parseInt(area, 10),
+            id_funcao: parseInt(funcao, 10)
+          });
+        }
       }
 
       const payload = {
@@ -1087,6 +1586,9 @@
         profissao: document.getElementById('membro-profissao').value.trim() || null,
         escolaridade: document.getElementById('membro-escolaridade').value.trim() || null,
         endereco: document.getElementById('membro-endereco').value.trim() || null,
+        id_mae: idMae,
+        id_pai: idPai,
+        id_conjuge: idConjuge,
         data_conversao: document.getElementById('membro-conversao').value || null,
         data_batismo: document.getElementById('membro-batismo').value || null,
         forma_batismo: document.getElementById('membro-forma-batismo').value || null,
@@ -1117,7 +1619,7 @@
         }
 
         if (!res.data || res.data.length === 0) {
-          erroModal.textContent = 'O banco não retornou o registro salvo. Verifique se seu usuário está com perfil "secretaria" na tabela usuarios_sistema.';
+          erroModal.textContent = 'O banco não retornou o registro salvo. Verifique se seu usuário está com perfil "secretaria".';
           erroModal.classList.remove('hidden');
           btnSalvar.disabled = false;
           btnSalvar.textContent = 'Salvar Membro';
@@ -1126,16 +1628,17 @@
 
         const membroSalvoId = res.data[0].id_membro;
 
-        // Salva Área de Atuação se preenchida
-        if (atArea && atFuncao && atInicio) {
-          const resAt = await db.from('membro_area_atuacao').insert([{
-            id_membro: membroSalvoId,
-            id_area: parseInt(atArea, 10),
-            id_funcao: parseInt(atFuncao, 10),
-            data_inicio: atInicio
-          }]);
-          if (resAt.error) {
-            erroModal.textContent = `Membro ${membroSalvoId} salvo, mas houve erro ao vincular atuação: ${resAt.error.message}`;
+        // Vínculo conjugal recíproco automático (RN04)
+        if (idConjuge) {
+          await db.from('membros').update({ id_conjuge: membroSalvoId }).eq('id_membro', idConjuge);
+        }
+
+        // Salva Filhos Não Membros (dependentes_filhos)
+        if (novosDependentes.length > 0) {
+          const payloadDep = novosDependentes.map(item => ({ id_responsavel: membroSalvoId, ...item }));
+          const resDep = await db.from('dependentes_filhos').insert(payloadDep);
+          if (resDep.error) {
+            erroModal.textContent = `Membro ${membroSalvoId} salvo, mas houve erro ao salvar filhos não membros: ${resDep.error.message}`;
             erroModal.classList.remove('hidden');
             btnSalvar.disabled = false;
             btnSalvar.textContent = 'Salvar Membro';
@@ -1144,15 +1647,26 @@
           }
         }
 
-        // Salva Área de Interesse se preenchida
-        if (intArea && intFuncao) {
-          const resInt = await db.from('membro_area_interesse').insert([{
-            id_membro: membroSalvoId,
-            id_area: parseInt(intArea, 10),
-            id_funcao: parseInt(intFuncao, 10)
-          }]);
+        // Salva múltiplas Áreas de Atuação
+        if (novasAtuacoes.length > 0) {
+          const payloadAt = novasAtuacoes.map(item => ({ id_membro: membroSalvoId, ...item }));
+          const resAt = await db.from('membro_area_atuacao').insert(payloadAt);
+          if (resAt.error) {
+            erroModal.textContent = `Membro ${membroSalvoId} salvo, mas houve erro ao vincular atuações: ${resAt.error.message}`;
+            erroModal.classList.remove('hidden');
+            btnSalvar.disabled = false;
+            btnSalvar.textContent = 'Salvar Membro';
+            await carregarTodosDados();
+            return;
+          }
+        }
+
+        // Salva múltiplas Áreas de Interesse
+        if (novosInteresses.length > 0) {
+          const payloadInt = novosInteresses.map(item => ({ id_membro: membroSalvoId, ...item }));
+          const resInt = await db.from('membro_area_interesse').insert(payloadInt);
           if (resInt.error) {
-            erroModal.textContent = `Membro ${membroSalvoId} salvo, mas houve erro ao registrar interesse: ${resInt.error.message}`;
+            erroModal.textContent = `Membro ${membroSalvoId} salvo, mas houve erro ao registrar interesses: ${resInt.error.message}`;
             erroModal.classList.remove('hidden');
             btnSalvar.disabled = false;
             btnSalvar.textContent = 'Salvar Membro';
@@ -1235,6 +1749,17 @@
         return;
       }
       mostrarAlerta('Vínculo ministerial encerrado e preservado no histórico!', 'sucesso');
+      await carregarTodosDados();
+    };
+
+    window.removerInteresse = async (idInteresse) => {
+      if (!confirm('Remover este interesse da fila?')) return;
+      const { error } = await db.from('membro_area_interesse').delete().eq('id_interesse', idInteresse);
+      if (error) {
+        mostrarAlerta(`Erro ao remover interesse: ${error.message}`, 'erro');
+        return;
+      }
+      mostrarAlerta('Interesse removido com sucesso!', 'sucesso');
       await carregarTodosDados();
     };
 
@@ -1407,6 +1932,8 @@
     function configurarEventos() {
       document.getElementById('busca-membro').addEventListener('input', renderizarMembros);
       document.getElementById('filtro-status-membro').addEventListener('change', renderizarMembros);
+      document.getElementById('busca-dependente').addEventListener('input', renderizarDependentes);
+      document.getElementById('filtro-situacao-dependente').addEventListener('change', renderizarDependentes);
       document.getElementById('filtro-area-ministerio').addEventListener('change', renderizarMinisterios);
     }
 
