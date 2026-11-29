@@ -2278,8 +2278,13 @@
           return `<li><strong>${ar ? ar.nome_area : ''}</strong> (${fn ? fn.nome_funcao : ''}) — ${formatarData(a.data_inicio)} a ${a.data_fim ? formatarData(a.data_fim) : 'Atual'}</li>`;
         }).join('');
 
+    const logoHtml = ig.logo_url
+        ? `<img src="${ig.logo_url}" alt="Logo ${ig.nome_igreja}" class="h-16 mx-auto mb-3 object-contain" onerror="this.style.display='none'" />`
+        : '';
+
       document.getElementById('area-impressao-carta').innerHTML = `
         <div class="text-center border-b-2 border-slate-800 pb-4 mb-6">
+          ${logoHtml}
           <h2 class="text-xl font-bold uppercase tracking-wide">${ig.nome_igreja}</h2>
           <p class="text-xs text-slate-600">CNPJ: ${ig.cnpj || '—'} • ${ig.endereco_completo}</p>
           <p class="text-xs text-slate-600">${ig.telefone_email || ''}</p>
