@@ -27,32 +27,69 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     @media print {
-      body * { visibility: hidden; }
-      body.imprimindo-carta #area-impressao-carta,
-      body.imprimindo-carta #area-impressao-carta * { visibility: visible; }
-      body.imprimindo-carta #area-impressao-carta {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: white !important;
-        color: black !important;
-        padding: 20px;
+      @page {
+        margin: 1.5cm;
       }
 
-      body.imprimindo-ficha #area-impressao-ficha,
-      body.imprimindo-ficha #area-impressao-ficha * { visibility: visible; }
-      body.imprimindo-ficha #area-impressao-ficha {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
+      body {
         background: white !important;
-        color: black !important;
-        padding: 20px;
-        border: none !important;
       }
-      .no-print { display: none !important; }
+
+      #tela-login,
+      #tela-painel,
+      .no-print {
+        display: none !important;
+      }
+
+      body.imprimindo-carta #modal-ficha {
+        display: none !important;
+      }
+      body.imprimindo-carta #modal-carta {
+        position: static !important;
+        display: block !important;
+        background: transparent !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      body.imprimindo-carta #modal-carta > div {
+        box-shadow: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body.imprimindo-carta #area-impressao-carta {
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        color: black !important;
+      }
+
+      body.imprimindo-ficha #modal-carta {
+        display: none !important;
+      }
+      body.imprimindo-ficha #modal-ficha {
+        position: static !important;
+        display: block !important;
+        background: transparent !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      body.imprimindo-ficha #modal-ficha > div {
+        box-shadow: none !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      body.imprimindo-ficha #area-impressao-ficha {
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        color: black !important;
+      }
     }
   </style>
 </head>
