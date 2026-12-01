@@ -1,6 +1,23 @@
 // Arquivo: Texto-reflexoes.js
 window.historicoReflexoes = [
-  {
+ {
+    autor: "Pr. Valdeir Contaifer",
+    data: "Dezembro de 2026",
+    foto: "imagem/pr-valdeir.webp",
+    titulo: " O Natal e a árvore",
+    audio: "audio/o natal.mp3",
+    verso: '“Esclarecimento sobre a celebração natalina e seus simbolismos"',
+    texto:  `<p>Irmãos, eu lido há muitos anos com o tema que ficou conhecido como Batalha  Espiritual, e parte da pesquisa nessa área é justamente o reconhecimento de símbolos, objetos mágicos e crenças ligadas ao paganismo, à superstição e à idolatria. E afirmo com tranquilidade: desconheço qualquer tradição mística antiga ou contemporânea que tenha a árvore de Natal como objeto de idolatria.</p>
+<p>Não há notícia, nas seitas e heresias antigas,de culto místico dirigido à árvore de Natal. A não ser que se incluam as lendas dos terríveis duendes e do tal Papai Noel e seus acompanhantes mágicos. Mas a árvore em si, o pinheirinho, é apenas um adorno que veio da tradição protestante alemã, como símbolo da vida que permanece verde no inverno.</p>
+<p>Tenho ouvido e lido de alguns que a árvore de Natal estaria ligada ao paganismo nórdico de Odin. Mas a árvore cósmica da mitologia nórdica era o freixo Yggdrasil, e a árvore sagrada de Thor era o carvalho, nunca o pinheiro ou o abeto. O pinheiro nunca foi objeto de culto pagão. De mais a mais, os presentes que se colocam na época do Natal ao pé da árvore não são oferendas a alguma entidade espiritual, nem à árvore como um ente. São apenas expressão do afeto e, em muitos casos, do consumismo  moderno. Ou seja, não há mística na árvore.</p>
+<p>Outra questão adjacente é a acusação de que o Natal seria a festa religiosa pagã romana da Saturnália ou do Sol Invicto. Mas qualquer observador honesto da liturgia natalina pode perceber que não há qualquer menção, oração ou culto ao deus Sol no Natal. A Saturnália ocorria entre 17 e 23 de dezembro, e a festa do Sol Invicto foi instituída pelo imperador Aureliano em 274 d.C., quando a Igreja já debatia a data do nascimento de Cristo. O que a Igreja fez não foi copiar o paganismo, foi dar uma resposta teológica: no dia em que Roma celebrava o nascimento do sol, a Igreja proclamou o nascimento do Sol da Justiça (Malaquias 4:2). A pessoa central do Natal cristão é Cristo.</p>
+<p>O Natal no dia 25 de dezembro não é a data exata do evento histórico da chegada do Salvador ao mundo, mas é a data que a Igreja separou especialmente para essa comemoração. Não devemos desprezar essa conquista! A Igreja tomou um dia do calendário e o consagrou para proclamar que a Luz veio ao mundo. Contudo, podemos escolher celebrar em outro dia se quisermos. O importante é não deixar passar despercebida a celebração de que Jesus Cristo, o Senhor, veio ao mundo, nascido como um ser humano, para ser o nosso Redentor, o Salvador divino (João 1:14; Lucas 2:11; 1 Timóteo 1:15).</p>
+<p>Tudo que tem surgido contra o Natal é uma distorção contra a alegria da comemoração cristã. Sabemos que há igrejas que apoiam a extinção do Natal, mas isso é um descuido muito grande e uma perda estratégica. Penso que o Natal deve ser mais valorizado como data importante para divulgação da Mensagem de Cristo. Essa data é uma conquista cristã.</p>
+<p><em>"Ninguém, pois, vos julgue pelo comer, ou pelo beber, ou por causa de dias de festa, ou de lua nova, ou de sábados."</em> (Colossenses 2:16).</p>
+<p>Enfeite sua casa, conte a história do nascimento de Jesus, cante hinos natalinos, diga para as crianças que Jesus é o Filho de Deus que nos ama. Celebre o Natal com alegria!</p>`
+  },
+	
+	{
     autor: "Pr. Márcio Tavares",
     data: "Novembro de 2026",
     foto: "imagem/pr-marcio.webp",
