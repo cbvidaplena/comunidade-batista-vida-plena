@@ -955,7 +955,7 @@ function renderizarMinisterios() {
         <td class="px-4 py-3">${funcao ? funcao.nome_funcao : i.id_funcao}</td>
         <td class="px-4 py-3 text-right">
           ${ehSecretaria ? `
-            <button onclick="removerInteresse(${i.id_interesse})"
+            <button onclick="removerInteresse('${i.id_membro}', ${i.id_area}, ${i.id_funcao ?? 'null'})"
               class="text-xs text-red-700 hover:underline cursor-pointer">
               Remover
             </button>` : '—'}
@@ -1043,7 +1043,7 @@ function atualizarVinculosNoModal(idMembro) {
       htmlVinc += `
         <div class="flex items-center justify-between py-0.5 text-sky-700">
           <span>• Interesse em: <strong>${ar ? ar.nome_area : ''}</strong> (${fn ? fn.nome_funcao : ''})</span>
-          <button type="button" onclick="removerInteresseModal(${i.id_interesse}, '${idMembro}')"
+          <button type="button" onclick="removerInteresseModal('${i.id_membro}', ${i.id_area}, ${i.id_funcao ?? 'null'})"
             class="text-[11px] text-red-600 hover:underline cursor-pointer">Remover</button>
         </div>`;
     });
@@ -1067,9 +1067,14 @@ window.encerrarAtuacaoModal = async (idAtuacao, idMembro) => {
   atualizarVinculosNoModal(idMembro);
 };
 
-window.removerInteresseModal = async (idInteresse, idMembro) => {
+window.removerInteresseModal = async (idMembro, idArea, idFuncao) => {
   if (!confirm('Remover este interesse ministerial?')) return;
-  const { error } = await db.from('membro_area_interesse').delete().eq('id_interesse', idInteresse);
+  let query = db.from('membro_area_interesse').delete()
+    .eq('id_membro', idMembro)
+    .eq('id_area', idArea);
+  query = idFuncao !== null ? query.eq('id_funcao', idFuncao) : query.is('id_funcao', null);
+
+  const { error } = await query;
   if (error) {
     alert(`Erro: ${error.message}`);
     return;
@@ -1370,9 +1375,14 @@ window.encerrarAtuacao = async (idAtuacao) => {
   await carregarTodosDados();
 };
 
-window.removerInteresse = async (idInteresse) => {
+window.removerInteresse = async (idMembro, idArea, idFuncao) => {
   if (!confirm('Remover este interesse da fila?')) return;
-  const { error } = await db.from('membro_area_interesse').delete().eq('id_interesse', idInteresse);
+  let query = db.from('membro_area_interesse').delete()
+    .eq('id_membro', idMembro)
+    .eq('id_area', idArea);
+  query = idFuncao !== null ? query.eq('id_funcao', idFuncao) : query.is('id_funcao', null);
+
+  const { error } = await query;
   if (error) {
     mostrarAlerta(`Erro ao remover interesse: ${error.message}`, 'erro');
     return;
