@@ -4,7 +4,7 @@ window.historicoReflexoes = [
     autor: "Pr. Valdeir Contaifer",
     data: "Dezembro de 2026",
     foto: "imagem/pr-valdeir.webp",
-    titulo: " O Natal e a árvore",
+    titulo: "O Natal e a árvore",
     audio: "audio/o natal.mp3",
     verso: '“Esclarecimento sobre a celebração natalina e seus simbolismos"',
     texto:  `<p>Irmãos, eu lido há muitos anos com o tema que ficou conhecido como Batalha  Espiritual, e parte da pesquisa nessa área é justamente o reconhecimento de símbolos, objetos mágicos e crenças ligadas ao paganismo, à superstição e à idolatria. E afirmo com tranquilidade: desconheço qualquer tradição mística antiga ou contemporânea que tenha a árvore de Natal como objeto de idolatria.</p>
