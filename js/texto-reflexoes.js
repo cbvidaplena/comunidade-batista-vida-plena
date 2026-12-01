@@ -5,7 +5,7 @@ window.historicoReflexoes = [
     data: "Dezembro de 2026",
     foto: "imagem/pr-valdeir.webp",
     titulo: "O Natal e a árvore",
-    audio: "audio/o natal.mp3",
+    audio: "audio/onatal.mp3",
     verso: '“Esclarecimento sobre a celebração natalina e seus simbolismos"',
     texto:  `<p>Irmãos, eu lido há muitos anos com o tema que ficou conhecido como Batalha  Espiritual, e parte da pesquisa nessa área é justamente o reconhecimento de símbolos, objetos mágicos e crenças ligadas ao paganismo, à superstição e à idolatria. E afirmo com tranquilidade: desconheço qualquer tradição mística antiga ou contemporânea que tenha a árvore de Natal como objeto de idolatria.</p>
 <p>Não há notícia, nas seitas e heresias antigas,de culto místico dirigido à árvore de Natal. A não ser que se incluam as lendas dos terríveis duendes e do tal Papai Noel e seus acompanhantes mágicos. Mas a árvore em si, o pinheirinho, é apenas um adorno que veio da tradição protestante alemã, como símbolo da vida que permanece verde no inverno.</p>
