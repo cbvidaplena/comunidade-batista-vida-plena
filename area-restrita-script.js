@@ -222,8 +222,8 @@ function podeVerDependentes() {
   if (p === 'secretaria' || p === 'diretoria') return true;
 
   if (p === 'lider_area' && estado.perfil.id_area_restrita) {
-    const areaUsuario = estado.areas.find(a => a.id_area === estado.perfil.id_area_restrita);
-    return areaUsuario?.nome_area?.toLowerCase().includes('infantil') || false;
+    const area = estado.areas.find(a => a.id_area === estado.perfil.id_area_restrita);
+    return !!(area && area.nome_area && area.nome_area.toLowerCase().includes('infantil'));
   }
   return false;
 }
@@ -240,10 +240,16 @@ function aplicarPermissoesUI() {
   }
 
   if (p === 'lider_area') {
-    document.getElementById('nav-cargos').classList.add('hidden');
+    document.getElementById('nav-resumo')?.classList.add('hidden');
+    document.getElementById('tab-resumo')?.classList.add('hidden');
+    document.getElementById('nav-membros')?.classList.add('hidden');
+    document.getElementById('tab-membros')?.classList.add('hidden');
+    document.getElementById('nav-cargos')?.classList.add('hidden');
+
+    const btnMin = document.querySelector('[data-tab="tab-ministerios"]');
+    if (btnMin) btnMin.click();
   }
 }
-
 async function carregarTodosDados() {
   const [
     resStatus,
@@ -793,6 +799,17 @@ window.imprimirDocumento = (classeModo) => {
 // -------------------------------------------------------------------------
 // RENDERIZAÇÃO E CRUD DA ABA DEPENDENTES (dependentes_filhos)
 // -------------------------------------------------------------------------
+function formatarLinkWhatsApp(telefone) {
+  if (!telefone) return '—';
+  const digitos = telefone.replace(/\D/g, '');
+  if (!digitos) return telefone;
+  const numeroComDDI = digitos.length <= 11 ? `55${digitos}` : digitos;
+  return `<a href="https://wa.me/${numeroComDDI}" target="_blank" rel="noopener noreferrer"
+    class="text-emerald-700 hover:text-emerald-900 hover:underline font-medium whitespace-nowrap">
+    ${telefone}
+  </a>`;
+}
+
 function renderizarDependentes() {
   const termo = document.getElementById('busca-dependente').value.toLowerCase();
   const sitFiltro = document.getElementById('filtro-situacao-dependente').value;
@@ -829,8 +846,11 @@ function renderizarDependentes() {
           <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeSit}">${d.situacao}</span>
         </td>
         <td class="px-4 py-3 text-slate-700">
-          <span class="font-mono text-xs font-semibold text-cbvp-800">${d.id_responsavel}</span>
-          ${resp ? ` — ${resp.nome_completo}` : ''}
+          <div>
+            <span class="font-mono text-xs font-semibold text-cbvp-800">${d.id_responsavel}</span>
+            ${resp ? ` — ${resp.nome_completo}` : ''}
+          </div>
+          ${resp?.telefone_whatsapp ? `<div class="text-xs mt-0.5">WhatsApp: ${formatarLinkWhatsApp(resp.telefone_whatsapp)}</div>` : ''}
         </td>
         <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
           ${ehSecretaria ? `
@@ -847,7 +867,6 @@ function renderizarDependentes() {
     `;
   }).join('');
 }
-
 document.getElementById('btn-novo-dependente').addEventListener('click', () => {
   document.getElementById('form-dependente').reset();
   document.getElementById('dep-id-edit').value = '';
@@ -920,6 +939,7 @@ function renderizarMinisterios() {
     return `
       <tr class="hover:bg-slate-50">
         <td class="px-4 py-3 font-medium">${membro ? membro.nome_completo : a.id_membro}</td>
+        <td class="px-4 py-3">${formatarLinkWhatsApp(membro?.telefone_whatsapp)}</td>
         <td class="px-4 py-3">${area ? area.nome_area : a.id_area}</td>
         <td class="px-4 py-3">${funcao ? funcao.nome_funcao : a.id_funcao}</td>
         <td class="px-4 py-3">${formatarData(a.data_inicio)}</td>
@@ -937,7 +957,7 @@ function renderizarMinisterios() {
         </td>
       </tr>
     `;
-  }).join('') : '<tr><td colspan="6" class="px-4 py-5 text-center text-slate-400">Nenhum vínculo ministerial registrado.</td></tr>';
+  }).join('') : '<tr><td colspan="7" class="px-4 py-5 text-center text-slate-400">Nenhum vínculo ministerial registrado.</td></tr>';
 
   const intFiltrados = estado.interesses.filter(i => !areaFiltro || String(i.id_area) === areaFiltro);
   const tbodyInt = document.getElementById('tabela-interesse-body');
@@ -951,6 +971,7 @@ function renderizarMinisterios() {
       <tr class="hover:bg-slate-50">
         <td class="px-4 py-3 text-slate-500">${formatarDataHora(i.data_registro)}</td>
         <td class="px-4 py-3 font-medium">${membro ? membro.nome_completo : i.id_membro}</td>
+        <td class="px-4 py-3">${formatarLinkWhatsApp(membro?.telefone_whatsapp)}</td>
         <td class="px-4 py-3">${area ? area.nome_area : i.id_area}</td>
         <td class="px-4 py-3">${funcao ? funcao.nome_funcao : i.id_funcao}</td>
         <td class="px-4 py-3 text-right">
@@ -962,9 +983,8 @@ function renderizarMinisterios() {
         </td>
       </tr>
     `;
-  }).join('') : '<tr><td colspan="5" class="px-4 py-5 text-center text-slate-400">Nenhum interesse registrado.</td></tr>';
+  }).join('') : '<tr><td colspan="6" class="px-4 py-5 text-center text-slate-400">Nenhum interesse registrado.</td></tr>';
 }
-
 function renderizarCargos() {
   const ehSecretaria = estado.perfil.perfil === 'secretaria';
   const tbody = document.getElementById('tabela-cargos-body');
